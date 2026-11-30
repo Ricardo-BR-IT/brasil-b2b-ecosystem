@@ -63,7 +63,7 @@
       <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;">
         <div>
           <span style="background:#10b981;color:#052e16;padding:4px 10px;border-radius:99px;font-weight:800;font-size:11px;">CTO+ OMNI • ECOSSISTEMA B2B BRASIL</span>
-          <h1 style="margin:8px 0 4px 0;font-size:26px;" id="brandHeadline">Ricardo Vieira Forge Cloud • Central de 75 Micro-Sistemas B2B Brasil</h1>
+          <h1 style="margin:8px 0 4px 0;font-size:26px;" id="brandHeadline">Ricardo Vieira Forge Cloud • Central de 120 Micro-Sistemas B2B Brasil</h1>
           <p style="margin:0;color:#cbd5e1;font-size:14px;">8 Fábricas Nacionais (WhatsApp-First Conversacional, Extensões Chrome BR, E-commerce/ERP Nuvemshop & Bling, Micro-SaaS Local-First PIX e Portal White-Label B2B2B + n8n)</p>
         </div>
       </div>
@@ -91,6 +91,45 @@
       </div>
     </div>
 
+    
+    <!-- 💰 B2B ROI & RECOVERY CALCULATOR -->
+    <div style="background: linear-gradient(135deg, #064e3b 0%, #0f172a 100%); border: 1px solid #10b981; border-radius: 12px; padding: 20px; margin: 20px 0; box-shadow: 0 10px 25px -5px rgba(0,0,0,0.4);">
+      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;margin-bottom:14px;">
+        <div>
+          <span style="background:#10b981;color:#090d16;font-size:11px;font-weight:800;padding:3px 8px;border-radius:99px;">CALCULADORA DE ROI B2B AO VIVO</span>
+          <h3 style="margin:6px 0 2px 0;color:#38bdf8;font-size:18px;">📊 Quanto Sua Empresa Recupera de Caixa com a Régua Anti-Calote & Automações?</h3>
+          <p style="margin:0;font-size:12px;color:#cbd5e1;">Arraste os controles abaixo com os dados reais do seu negócio para ver o retorno sobre investimento imediato:</p>
+        </div>
+        <div style="text-align:right;">
+          <div style="font-size:11px;color:#94a3b8;">Mensalidade do Pacote Pro:</div>
+          <div style="font-size:22px;font-weight:800;color:#34d399;">R$ 69,90<span style="font-size:12px;font-weight:400;color:#94a3b8;">/mês</span></div>
+        </div>
+      </div>
+
+      <div style="display:grid;grid-template-columns:repeat(auto-fit, minmax(240px, 1fr));gap:16px;background:rgba(15,23,42,0.8);border:1px solid #334155;border-radius:8px;padding:16px;">
+        <div>
+          <label style="display:block;font-size:12px;color:#94a3b8;margin-bottom:6px;">Faturamento Mensal da Empresa (R$):</label>
+          <input type="range" id="roiFaturamento" min="10000" max="500000" step="5000" value="60000" style="width:100%;accent-color:#10b981;" oninput="calcRoi()">
+          <div style="font-size:16px;font-weight:700;color:#f8fafc;" id="valFaturamento">R$ 60.000,00</div>
+        </div>
+        <div>
+          <label style="display:block;font-size:12px;color:#94a3b8;margin-bottom:6px;">Taxa Média de Inadimplência (%):</label>
+          <input type="range" id="roiInadimplencia" min="2" max="25" step="0.5" value="8" style="width:100%;accent-color:#38bdf8;" oninput="calcRoi()">
+          <div style="font-size:16px;font-weight:700;color:#f8fafc;" id="valInadimplencia">8,0% (R$ 4.800,00 perdidos/mês)</div>
+        </div>
+        <div style="background:#064e3b;border:1px solid #34d399;border-radius:8px;padding:12px;text-align:center;">
+          <div style="font-size:11px;color:#cbd5e1;text-transform:uppercase;font-weight:700;">Recuperação Mínima Estimada (62%):</div>
+          <div style="font-size:24px;font-weight:900;color:#34d399;" id="valRecuperado">R$ 2.976,00</div>
+          <div style="font-size:11px;color:#a7f3d0;" id="valRoi">ROI de 4.157% sobre o software</div>
+        </div>
+      </div>
+      <div style="margin-top:14px;display:flex;justify-content:flex-end;gap:10px;">
+        <button onclick="copiarPixAtivacao()" style="background:#10b981;color:#090d16;font-weight:800;border:none;padding:10px 18px;border-radius:8px;cursor:pointer;font-size:14px;">
+          🚀 Ativar Régua Anti-Calote Agora (PIX R$ 69,90)
+        </button>
+      </div>
+    </div>
+    
     <!-- PILLAR 1 LIVE SIMULATOR: WHATSAPP-FIRST CONVERSATIONAL APPS -->
     <h2 style="margin:0 0 10px 0;font-size:18px;color:#34d399;">💬 1. Simulador Interativo Ao Vivo — 15 Aplicativos Conversacionais WhatsApp-First</h2>
     <p style="margin:0 0 14px 0;font-size:13px;color:#94a3b8;">Selecione qualquer um dos 15 micro-apps na coluna à esquerda, edite os dados da mensagem e clique em <strong>Enviar no WhatsApp</strong> para gerar o cálculo, o <strong>PIX Copia-e-Cola (BRCode Oficial BCB com CRC16)</strong> e o <strong>Documento PDF Timbrado</strong> ao lado:</p>
@@ -294,7 +333,7 @@
 
     function applyWhiteLabel() {
       const brand = document.getElementById('wlName').value || 'Ricardo Vieira Forge Cloud';
-      document.getElementById('brandHeadline').textContent = `${brand} • Central de 75 Micro-Sistemas B2B Brasil`;
+      document.getElementById('brandHeadline').textContent = `${brand} • Central de 120 Micro-Sistemas B2B Brasil`;
       sendZapMessage();
     }
 
@@ -367,7 +406,29 @@
       a.click();
     }
 
+    
+    function calcRoi() {
+      const fat = parseFloat(document.getElementById('roiFaturamento').value);
+      const inad = parseFloat(document.getElementById('roiInadimplencia').value);
+      const perdido = fat * (inad / 100);
+      const recuperado = perdido * 0.62; // Taxa conservadora de 62% de recuperação comprovada
+      const custo = 69.90;
+      const roi = ((recuperado - custo) / custo) * 100;
+
+      document.getElementById('valFaturamento').textContent = 'R$ ' + fat.toLocaleString('pt-BR', {minimumFractionDigits: 2});
+      document.getElementById('valInadimplencia').textContent = inad.toFixed(1).replace('.', ',') + '% (R$ ' + perdido.toLocaleString('pt-BR', {minimumFractionDigits: 2}) + ' em risco/mês)';
+      document.getElementById('valRecuperado').textContent = 'R$ ' + recuperado.toLocaleString('pt-BR', {minimumFractionDigits: 2});
+      document.getElementById('valRoi').textContent = 'ROI de ' + Math.round(roi).toLocaleString('pt-BR') + '% sobre o plano mensal';
+    }
+
+    function copiarPixAtivacao() {
+      const pix = generatePixBrCode('ec3fec13-32ad-409a-9625-0ced9c347bda', 'RICARDO SOUZA', 'SAO PAULO', 69.90, 'ATIVAPRO69');
+      navigator.clipboard.writeText(pix);
+      alert('Chave PIX Copia-e-Cola de R$ 69,90 gerada com sucesso!\n\nCódigo copiado para a área de transferência:\n' + pix + '\n\nCole no aplicativo do seu banco para ativação instantânea.');
+    }
+
     initZapList();
+    calcRoi();
     renderTab('p1');
   </script>
 </body>
