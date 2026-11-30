@@ -134,6 +134,17 @@
       <button class="tab-btn" onclick="renderTab('p7', this)">7. Olist / Omie / ERP (15)</button>
       <button class="tab-btn" onclick="renderTab('p8', this)">8. Asaas & Gateways BR (15)</button>
     </div>
+    
+    <!-- LIVE SEARCH & FILTER BAR -->
+    <div style="margin: 12px 0 16px 0; display: flex; gap: 10px; flex-wrap: wrap; align-items: center;">
+      <input type="text" id="liveSearchInput" placeholder="🔍 Pesquisar entre os 120 softwares (ex: asaas, pix, nfe, whatsapp, estoque, tiny, crm)..." 
+             style="flex: 1; min-width: 280px; padding: 12px 16px; background: #0f172a; border: 1px solid #334155; border-radius: 8px; color: #f8fafc; font-size: 14px;"
+             oninput="filterCatalog(this.value)">
+      <button onclick="downloadAllBuilds()" style="background: #2563eb; color: #fff; border: none; border-radius: 8px; padding: 12px 18px; font-weight: bold; cursor: pointer; font-size: 13px;">
+        📥 Baixar Catálogo Geral (JSON)
+      </button>
+    </div>
+    
     <div class="grid-cards" id="catalogGrid"></div>
   </div>
 
@@ -288,6 +299,9 @@
     }
 
     function renderTab(key, btn) {
+      activeTabKey = key;
+      const sBox = document.getElementById('liveSearchInput');
+      if (sBox) sBox.value = '';
       document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
       if (btn) btn.classList.add('active');
       const grid = document.getElementById('catalogGrid');
@@ -305,6 +319,52 @@
           </div>
         </div>
       `).join('');
+    }
+
+    
+    let activeTabKey = 'p1';
+
+    function filterCatalog(term) {
+      const q = term.toLowerCase().trim();
+      const grid = document.getElementById('catalogGrid');
+      let items = DATA[activeTabKey] || [];
+      if (q) {
+        // Search across ALL 8 factories if searching!
+        let allItems = [];
+        Object.keys(DATA).forEach(k => {
+          allItems = allItems.concat(DATA[k].map(it => ({...it, factoryKey: k})));
+        });
+        items = allItems.filter(it => 
+          (it.name && it.name.toLowerCase().includes(q)) ||
+          (it.slug && it.slug.toLowerCase().includes(q)) ||
+          (it.description && it.description.toLowerCase().includes(q)) ||
+          (it.pain_solved && it.pain_solved.toLowerCase().includes(q)) ||
+          (it.ecosystem && it.ecosystem.toLowerCase().includes(q))
+        );
+      }
+      grid.innerHTML = items.length === 0 
+        ? '<div style="grid-column: 1/-1; text-align: center; color: #94a3b8; padding: 40px;">Nenhum micro-software encontrado para essa busca. Tente palavras como "pix", "asaas", "crm", "nfe".</div>'
+        : items.map(it => `
+          <div class="card">
+            <div>
+              <div style="font-size:11px;color:#34d399;font-weight:700;margin-bottom:4px;">#${it.id} • ${it.slug}</div>
+              <h3>${it.name}</h3>
+              <p>${it.pain_solved || it.description || it.seo_keyword || 'Micro-software testado e pronto para implantação.'}</p>
+            </div>
+            <div class="card-meta">
+              <span class="price-pill">${it.price_brl || it.price_b2b2b || 'R$ 49,90/mês'}</span>
+              <span style="color:#94a3b8;">📦 ${it.zip || it.path || it.workflow_file || ('dist/' + it.slug + '.zip')}</span>
+            </div>
+          </div>
+        `).join('');
+    }
+
+    function downloadAllBuilds() {
+      const blob = new Blob([JSON.stringify(DATA, null, 2)], { type: 'application/json' });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = 'brasil-b2b-ecosystem-120-apps-catalog.json';
+      a.click();
     }
 
     initZapList();
