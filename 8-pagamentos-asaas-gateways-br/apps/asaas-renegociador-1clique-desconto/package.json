@@ -1,0 +1,20 @@
+{
+  "name": "asaas-renegociador-1clique-desconto",
+  "version": "1.0.0",
+  "description": "Calcula propostas de quitação com desconto à vista ou parcelamento em até 6x para faturas vencidas há mais de 15 dias.",
+  "main": "worker.js",
+  "scripts": {
+    "start": "wrangler dev",
+    "deploy": "wrangler deploy"
+  },
+  "keywords": [
+    "asaas",
+    "pagamentos",
+    "pix",
+    "webhook",
+    "b2b",
+    "brasil"
+  ],
+  "author": "Ricardo Vieira",
+  "license": "MIT"
+}

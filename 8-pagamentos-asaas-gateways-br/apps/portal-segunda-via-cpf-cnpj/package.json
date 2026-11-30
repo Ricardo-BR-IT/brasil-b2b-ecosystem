@@ -1,0 +1,20 @@
+{
+  "name": "portal-segunda-via-cpf-cnpj",
+  "version": "1.0.0",
+  "description": "PWA local-first e bot onde clientes digitam CPF/CNPJ e obtêm faturas pendentes com QR Code PIX em 2 segundos.",
+  "main": "worker.js",
+  "scripts": {
+    "start": "wrangler dev",
+    "deploy": "wrangler deploy"
+  },
+  "keywords": [
+    "asaas",
+    "pagamentos",
+    "pix",
+    "webhook",
+    "b2b",
+    "brasil"
+  ],
+  "author": "Ricardo Vieira",
+  "license": "MIT"
+}

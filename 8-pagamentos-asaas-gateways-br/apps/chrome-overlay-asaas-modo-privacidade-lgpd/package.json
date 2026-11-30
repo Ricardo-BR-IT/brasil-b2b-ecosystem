@@ -1,0 +1,20 @@
+{
+  "name": "chrome-overlay-asaas-modo-privacidade-lgpd",
+  "version": "1.0.0",
+  "description": "Aplica blur instantâneo sobre CPFs, saldos financeiros e nomes de clientes para gravação de aulas, tutoriais ou lives sem vazamento.",
+  "main": "content.js",
+  "scripts": {
+    "start": "wrangler dev",
+    "deploy": "wrangler deploy"
+  },
+  "keywords": [
+    "asaas",
+    "pagamentos",
+    "pix",
+    "webhook",
+    "b2b",
+    "brasil"
+  ],
+  "author": "Ricardo Vieira",
+  "license": "MIT"
+}

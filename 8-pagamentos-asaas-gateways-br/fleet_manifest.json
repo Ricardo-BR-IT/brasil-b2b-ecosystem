@@ -1,0 +1,157 @@
+{
+  "factory": "8-pagamentos-asaas-gateways-br",
+  "name": "Fábrica 8: Gateways de Pagamento, Asaas, PIX & Conciliação",
+  "total_apps": 15,
+  "apps": [
+    {
+      "id": "01",
+      "slug": "asaas-regua-anticalote-whatsapp",
+      "name": "Asaas Régua Anti-Calote & Cobrança Humanizada no WhatsApp (Art. 42 CDC)",
+      "ecosystem": "Asaas / Evolution API / Z-API",
+      "category": "Recuperação de Inadimplência",
+      "price_brl": "R$ 69,90/mês",
+      "description": "Escuta webhook PAYMENT_OVERDUE do Asaas e dispara lembrete humanizado no WhatsApp com PIX Copia-e-Cola atualizado e cálculo de multa/juros.",
+      "zip": "dist/asaas-regua-anticalote-whatsapp.zip"
+    },
+    {
+      "id": "02",
+      "slug": "asaas-renegociador-1clique-desconto",
+      "name": "Asaas Renegociador Automático 1-Clique: Desconto à Vista ou Parcelado",
+      "ecosystem": "Asaas API v3",
+      "category": "Recuperação de Inadimplência",
+      "price_brl": "R$ 59,90/mês",
+      "description": "Calcula propostas de quitação com desconto à vista ou parcelamento em até 6x para faturas vencidas há mais de 15 dias.",
+      "zip": "dist/asaas-renegociador-1clique-desconto.zip"
+    },
+    {
+      "id": "03",
+      "slug": "auditor-taxas-antecipacao-multigateway",
+      "name": "Auditor de Taxas, MDR & Antecipação Multi-Gateway (Asaas, MP, Stripe, Pagar.me)",
+      "ecosystem": "Multi-Gateway Financeiro",
+      "category": "Conciliação & Auditoria",
+      "price_brl": "R$ 79,90/mês",
+      "description": "Cruza valores brutos x líquidos e taxas contratuais apontando cobranças divergentes e spread oculto de antecipação.",
+      "zip": "dist/auditor-taxas-antecipacao-multigateway.zip"
+    },
+    {
+      "id": "04",
+      "slug": "exportador-contabil-multigateway-erp",
+      "name": "Exportador Contábil Multi-Gateway para Conta Azul, Bling, Omie & Domínio",
+      "ecosystem": "Conta Azul / Bling / Omie / Domínio",
+      "category": "Conciliação & Auditoria",
+      "price_brl": "R$ 69,90/mês",
+      "description": "Converte extratos de liquidação do Asaas, Stripe e Mercado Pago em planilhas e lançamentos padronizados para o ERP contábil.",
+      "zip": "dist/exportador-contabil-multigateway-erp.zip"
+    },
+    {
+      "id": "05",
+      "slug": "portal-segunda-via-cpf-cnpj",
+      "name": "Portal de Autoatendimento 2ª Via de Boleto & PIX por CPF/CNPJ (Zero Suporte)",
+      "ecosystem": "Asaas / Stripe BR / PWA",
+      "category": "Autoatendimento & Suporte",
+      "price_brl": "R$ 49,90/mês",
+      "description": "PWA local-first e bot onde clientes digitam CPF/CNPJ e obtêm faturas pendentes com QR Code PIX em 2 segundos.",
+      "zip": "dist/portal-segunda-via-cpf-cnpj.zip"
+    },
+    {
+      "id": "06",
+      "slug": "recuperador-cartao-recusado-dunning",
+      "name": "Recuperador Inteligente de Cartão Recusado (Dunning & Fallback PIX no WhatsApp)",
+      "ecosystem": "Asaas / Stripe / Pagar.me",
+      "category": "Recuperação de Inadimplência",
+      "price_brl": "R$ 64,90/mês",
+      "description": "Ao falhar a cobrança recorrente no cartão, envia link seguro para atualização dos dados ou liquidação instantânea via PIX.",
+      "zip": "dist/recuperador-cartao-recusado-dunning.zip"
+    },
+    {
+      "id": "07",
+      "slug": "split-fiscal-nfe-nfse-retencoes",
+      "name": "Orquestrador de Split Fiscal Automático (NF-e Produto vs. NFS-e Serviço + Retenções)",
+      "ecosystem": "Sefaz / Focus NFe / Nuvemfiscal",
+      "category": "Fiscal & Tributário",
+      "price_brl": "R$ 89,90/mês",
+      "description": "Segrega faturamentos mistos (e-book imune vs mentoria tributada) e apura retenções de IRRF 1,5%, CSRF 4,65% e ISS.",
+      "zip": "dist/split-fiscal-nfe-nfse-retencoes.zip"
+    },
+    {
+      "id": "08",
+      "slug": "emissor-automatico-nfe-asaas-focus",
+      "name": "Disparador Automático de Notas Fiscais Asaas → Focus NFe / eNotas",
+      "ecosystem": "Asaas / Focus NFe / eNotas",
+      "category": "Fiscal & Tributário",
+      "price_brl": "R$ 59,90/mês",
+      "description": "Emite a nota fiscal de serviço ou mercadoria no exato momento da confirmação de pagamento do PIX, boleto ou cartão.",
+      "zip": "dist/emissor-automatico-nfe-asaas-focus.zip"
+    },
+    {
+      "id": "09",
+      "slug": "gatekeeper-asaas-whatsapp-comunidade",
+      "name": "Gatekeeper de Acesso Asaas → Comunidades & Grupos VIP do WhatsApp",
+      "ecosystem": "Asaas / WhatsApp Evolution API",
+      "category": "Controle de Acesso & Comunidades",
+      "price_brl": "R$ 54,90/mês",
+      "description": "Adiciona o cliente ao grupo VIP assim que o pagamento é aprovado e remove automaticamente se a fatura vencer há mais de 5 dias.",
+      "zip": "dist/gatekeeper-asaas-whatsapp-comunidade.zip"
+    },
+    {
+      "id": "10",
+      "slug": "gatekeeper-asaas-telegram-discord-bot",
+      "name": "Gatekeeper de Assinaturas Asaas & Kiwify → Cargos no Discord & Telegram",
+      "ecosystem": "Discord Bot / Telegram Bot",
+      "category": "Controle de Acesso & Comunidades",
+      "price_brl": "R$ 49,90/mês",
+      "description": "Sincroniza cargos de assinantes VIP no Discord e canais privados do Telegram com o ciclo de vida da assinatura no gateway.",
+      "zip": "dist/gatekeeper-asaas-telegram-discord-bot.zip"
+    },
+    {
+      "id": "11",
+      "slug": "gerador-dossie-antichargeback-pdf",
+      "name": "Gerador de Dossiê Anti-Chargeback em PDF para Disputas de Cartão",
+      "ecosystem": "Pagar.me / Stripe / Mercado Pago",
+      "category": "Segurança & Anti-Fraude",
+      "price_brl": "R$ 74,90/mês",
+      "description": "Reúne código de rastreio Correios/transportadora, IP, data de aceite dos termos e dados do pedido em dossiê probatório formal.",
+      "zip": "dist/gerador-dossie-antichargeback-pdf.zip"
+    },
+    {
+      "id": "12",
+      "slug": "auditor-risco-antifraude-score-br",
+      "name": "Auditor Pré-Autorização de Risco & Validador de CPF na Receita Federal",
+      "ecosystem": "BrasilAPI / Receita Federal / Asaas",
+      "category": "Segurança & Anti-Fraude",
+      "price_brl": "R$ 59,90/mês",
+      "description": "Analisa situação cadastral do CPF na Receita, consistência de e-mail e velocidade de compra antes de aprovar pedidos de alto valor.",
+      "zip": "dist/auditor-risco-antifraude-score-br.zip"
+    },
+    {
+      "id": "13",
+      "slug": "chrome-overlay-asaas-cobranca-whatsapp",
+      "name": "Extensão Chrome Overlay: Botão 'Cobrar no WhatsApp' no Painel do Asaas",
+      "ecosystem": "Chrome Web Store (Manifest V3)",
+      "category": "Extensão Chrome & Produtividade",
+      "price_brl": "R$ 39,90/mês",
+      "description": "Injeta botão de cobrança direta via WhatsApp com mensagem personalizada ao lado de cada fatura no painel do Asaas.",
+      "zip": "dist/chrome-overlay-asaas-cobranca-whatsapp.zip"
+    },
+    {
+      "id": "14",
+      "slug": "chrome-overlay-asaas-modo-privacidade-lgpd",
+      "name": "Extensão Chrome Overlay: Modo Privacidade & Mascaramento LGPD no Asaas",
+      "ecosystem": "Chrome Web Store (Manifest V3)",
+      "category": "Extensão Chrome & Produtividade",
+      "price_brl": "R$ 29,90/mês",
+      "description": "Aplica blur instantâneo sobre CPFs, saldos financeiros e nomes de clientes para gravação de aulas, tutoriais ou lives sem vazamento.",
+      "zip": "dist/chrome-overlay-asaas-modo-privacidade-lgpd.zip"
+    },
+    {
+      "id": "15",
+      "slug": "extrator-relatorios-asaas-excel-formatado",
+      "name": "Extrator de Cobranças Asaas para Excel Formatado em BRL & Gráfico de Inadimplência",
+      "ecosystem": "Chrome Web Store / Worker",
+      "category": "Extensão Chrome & Produtividade",
+      "price_brl": "R$ 44,90/mês",
+      "description": "Extrai dados brutos do Asaas em 1 clique e formata planilha profissional com máscaras monetárias (R$), gráficos e taxas líquidas.",
+      "zip": "dist/extrator-relatorios-asaas-excel-formatado.zip"
+    }
+  ]
+}

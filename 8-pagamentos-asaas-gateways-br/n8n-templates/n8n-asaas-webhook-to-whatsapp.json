@@ -1,0 +1,55 @@
+{
+  "name": "Asaas Webhook → Régua Anti-Calote WhatsApp",
+  "nodes": [
+    {
+      "name": "Webhook Asaas",
+      "type": "n8n-nodes-base.webhook",
+      "position": [
+        250,
+        300
+      ],
+      "parameters": {
+        "path": "asaas-overdue",
+        "httpMethod": "POST"
+      }
+    },
+    {
+      "name": "Filtro Vencidos",
+      "type": "n8n-nodes-base.if",
+      "position": [
+        450,
+        300
+      ],
+      "parameters": {
+        "conditions": {
+          "string": [
+            {
+              "value1": "={{$json.event}}",
+              "value2": "PAYMENT_OVERDUE"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "Disparo WhatsApp Evolution API",
+      "type": "n8n-nodes-base.httpRequest",
+      "position": [
+        700,
+        250
+      ],
+      "parameters": {
+        "method": "POST",
+        "url": "https://api.evolution.suaempresa.com.br/message/sendText",
+        "bodyParametersUi": {
+          "parameter": [
+            {
+              "name": "text",
+              "value": "Olá {{$json.payment.customerName}}! Identificamos que a fatura no valor de R$ {{$json.payment.value}} venceu. Segue PIX copia-e-cola atualizado para quitação: {{$json.payment.pixCopiaECola}}"
+            }
+          ]
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,40 @@
+{
+  "name": "Conciliador Multi-Gateway (Asaas + Mercado Pago) para ERP",
+  "nodes": [
+    {
+      "name": "Cron Diário 23h",
+      "type": "n8n-nodes-base.cron",
+      "position": [
+        200,
+        300
+      ],
+      "parameters": {
+        "triggerTimes": [
+          {
+            "mode": "everyDay",
+            "hour": 23
+          }
+        ]
+      }
+    },
+    {
+      "name": "Consulta Liquidações Asaas",
+      "type": "n8n-nodes-base.httpRequest",
+      "position": [
+        420,
+        200
+      ],
+      "parameters": {
+        "url": "https://api.asaas.com/v3/financialTransactions"
+      }
+    },
+    {
+      "name": "Consolida Lançamento Contábil",
+      "type": "n8n-nodes-base.function",
+      "position": [
+        650,
+        300
+      ]
+    }
+  ]
+}

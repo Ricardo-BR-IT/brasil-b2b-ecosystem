@@ -1,0 +1,20 @@
+{
+  "name": "auditor-taxas-antecipacao-multigateway",
+  "version": "1.0.0",
+  "description": "Cruza valores brutos x líquidos e taxas contratuais apontando cobranças divergentes e spread oculto de antecipação.",
+  "main": "worker.js",
+  "scripts": {
+    "start": "wrangler dev",
+    "deploy": "wrangler deploy"
+  },
+  "keywords": [
+    "asaas",
+    "pagamentos",
+    "pix",
+    "webhook",
+    "b2b",
+    "brasil"
+  ],
+  "author": "Ricardo Vieira",
+  "license": "MIT"
+}

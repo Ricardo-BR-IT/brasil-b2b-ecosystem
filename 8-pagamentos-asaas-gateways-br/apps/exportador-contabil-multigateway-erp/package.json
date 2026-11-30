@@ -1,0 +1,20 @@
+{
+  "name": "exportador-contabil-multigateway-erp",
+  "version": "1.0.0",
+  "description": "Converte extratos de liquidação do Asaas, Stripe e Mercado Pago em planilhas e lançamentos padronizados para o ERP contábil.",
+  "main": "worker.js",
+  "scripts": {
+    "start": "wrangler dev",
+    "deploy": "wrangler deploy"
+  },
+  "keywords": [
+    "asaas",
+    "pagamentos",
+    "pix",
+    "webhook",
+    "b2b",
+    "brasil"
+  ],
+  "author": "Ricardo Vieira",
+  "license": "MIT"
+}

@@ -1,0 +1,20 @@
+{
+  "name": "chrome-overlay-asaas-cobranca-whatsapp",
+  "version": "1.0.0",
+  "description": "Injeta botão de cobrança direta via WhatsApp com mensagem personalizada ao lado de cada fatura no painel do Asaas.",
+  "main": "content.js",
+  "scripts": {
+    "start": "wrangler dev",
+    "deploy": "wrangler deploy"
+  },
+  "keywords": [
+    "asaas",
+    "pagamentos",
+    "pix",
+    "webhook",
+    "b2b",
+    "brasil"
+  ],
+  "author": "Ricardo Vieira",
+  "license": "MIT"
+}

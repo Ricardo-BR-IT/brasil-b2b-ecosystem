@@ -1,0 +1,20 @@
+{
+  "name": "split-fiscal-nfe-nfse-retencoes",
+  "version": "1.0.0",
+  "description": "Segrega faturamentos mistos (e-book imune vs mentoria tributada) e apura retenções de IRRF 1,5%, CSRF 4,65% e ISS.",
+  "main": "worker.js",
+  "scripts": {
+    "start": "wrangler dev",
+    "deploy": "wrangler deploy"
+  },
+  "keywords": [
+    "asaas",
+    "pagamentos",
+    "pix",
+    "webhook",
+    "b2b",
+    "brasil"
+  ],
+  "author": "Ricardo Vieira",
+  "license": "MIT"
+}

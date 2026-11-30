@@ -1,0 +1,32 @@
+{
+  "manifest_version": 3,
+  "name": "Extensão Chrome Overlay: Modo Privacidade & M",
+  "version": "1.0.0",
+  "description": "Aplica blur instantâneo sobre CPFs, saldos financeiros e nomes de clientes para gravação de aulas, t",
+  "permissions": [
+    "activeTab",
+    "scripting",
+    "storage"
+  ],
+  "host_permissions": [
+    "https://www.asaas.com/*",
+    "https://sandbox.asaas.com/*",
+    "https://*.mercadopago.com.br/*"
+  ],
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "Extensão Chrome Overlay: Modo "
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://www.asaas.com/*",
+        "https://sandbox.asaas.com/*"
+      ],
+      "js": [
+        "content.js"
+      ],
+      "run_at": "document_idle"
+    }
+  ]
+}

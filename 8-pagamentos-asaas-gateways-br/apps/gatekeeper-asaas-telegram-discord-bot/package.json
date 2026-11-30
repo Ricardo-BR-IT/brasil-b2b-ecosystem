@@ -1,0 +1,20 @@
+{
+  "name": "gatekeeper-asaas-telegram-discord-bot",
+  "version": "1.0.0",
+  "description": "Sincroniza cargos de assinantes VIP no Discord e canais privados do Telegram com o ciclo de vida da assinatura no gateway.",
+  "main": "worker.js",
+  "scripts": {
+    "start": "wrangler dev",
+    "deploy": "wrangler deploy"
+  },
+  "keywords": [
+    "asaas",
+    "pagamentos",
+    "pix",
+    "webhook",
+    "b2b",
+    "brasil"
+  ],
+  "author": "Ricardo Vieira",
+  "license": "MIT"
+}

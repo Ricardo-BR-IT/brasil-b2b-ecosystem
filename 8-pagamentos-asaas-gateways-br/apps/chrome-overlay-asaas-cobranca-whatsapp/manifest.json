@@ -1,0 +1,32 @@
+{
+  "manifest_version": 3,
+  "name": "Extensão Chrome Overlay: Botão 'Cobrar no Wha",
+  "version": "1.0.0",
+  "description": "Injeta botão de cobrança direta via WhatsApp com mensagem personalizada ao lado de cada fatura no pa",
+  "permissions": [
+    "activeTab",
+    "scripting",
+    "storage"
+  ],
+  "host_permissions": [
+    "https://www.asaas.com/*",
+    "https://sandbox.asaas.com/*",
+    "https://*.mercadopago.com.br/*"
+  ],
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "Extensão Chrome Overlay: Botão"
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://www.asaas.com/*",
+        "https://sandbox.asaas.com/*"
+      ],
+      "js": [
+        "content.js"
+      ],
+      "run_at": "document_idle"
+    }
+  ]
+}

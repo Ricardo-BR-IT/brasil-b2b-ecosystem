@@ -1,0 +1,20 @@
+{
+  "name": "extrator-relatorios-asaas-excel-formatado",
+  "version": "1.0.0",
+  "description": "Extrai dados brutos do Asaas em 1 clique e formata planilha profissional com máscaras monetárias (R$), gráficos e taxas líquidas.",
+  "main": "content.js",
+  "scripts": {
+    "start": "wrangler dev",
+    "deploy": "wrangler deploy"
+  },
+  "keywords": [
+    "asaas",
+    "pagamentos",
+    "pix",
+    "webhook",
+    "b2b",
+    "brasil"
+  ],
+  "author": "Ricardo Vieira",
+  "license": "MIT"
+}

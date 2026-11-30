@@ -1,0 +1,20 @@
+{
+  "name": "emissor-automatico-nfe-asaas-focus",
+  "version": "1.0.0",
+  "description": "Emite a nota fiscal de serviço ou mercadoria no exato momento da confirmação de pagamento do PIX, boleto ou cartão.",
+  "main": "worker.js",
+  "scripts": {
+    "start": "wrangler dev",
+    "deploy": "wrangler deploy"
+  },
+  "keywords": [
+    "asaas",
+    "pagamentos",
+    "pix",
+    "webhook",
+    "b2b",
+    "brasil"
+  ],
+  "author": "Ricardo Vieira",
+  "license": "MIT"
+}

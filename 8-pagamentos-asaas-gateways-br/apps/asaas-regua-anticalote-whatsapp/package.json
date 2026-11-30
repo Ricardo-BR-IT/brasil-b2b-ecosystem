@@ -1,0 +1,20 @@
+{
+  "name": "asaas-regua-anticalote-whatsapp",
+  "version": "1.0.0",
+  "description": "Escuta webhook PAYMENT_OVERDUE do Asaas e dispara lembrete humanizado no WhatsApp com PIX Copia-e-Cola atualizado e cálculo de multa/juros.",
+  "main": "worker.js",
+  "scripts": {
+    "start": "wrangler dev",
+    "deploy": "wrangler deploy"
+  },
+  "keywords": [
+    "asaas",
+    "pagamentos",
+    "pix",
+    "webhook",
+    "b2b",
+    "brasil"
+  ],
+  "author": "Ricardo Vieira",
+  "license": "MIT"
+}

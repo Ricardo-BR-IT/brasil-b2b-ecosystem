@@ -1,0 +1,20 @@
+{
+  "name": "gerador-dossie-antichargeback-pdf",
+  "version": "1.0.0",
+  "description": "Reúne código de rastreio Correios/transportadora, IP, data de aceite dos termos e dados do pedido em dossiê probatório formal.",
+  "main": "worker.js",
+  "scripts": {
+    "start": "wrangler dev",
+    "deploy": "wrangler deploy"
+  },
+  "keywords": [
+    "asaas",
+    "pagamentos",
+    "pix",
+    "webhook",
+    "b2b",
+    "brasil"
+  ],
+  "author": "Ricardo Vieira",
+  "license": "MIT"
+}

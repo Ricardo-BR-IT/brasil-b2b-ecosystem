@@ -1,9 +1,9 @@
-# 🇧🇷 Ecossistema B2B Brasil (105 Micro-Sistemas) + Apify Cloud Scrapers
+# 🇧🇷 Ecossistema B2B Brasil (120 Micro-Sistemas) + Apify Cloud Scrapers
 
 [![Portal Ao Vivo](https://img.shields.io/badge/Portal%20Ao%20Vivo-GitHub%20Pages-10b981?style=for-the-badge)](https://ricardo-br-it.github.io/brasil-b2b-ecosystem/)
 [![Apify Store](https://img.shields.io/badge/Apify%20Store-15%20Public%20Actors-2563eb?style=for-the-badge)](https://apify.com/ricardo_dev)
 
-Ecossistema completo de **105 Micro-Sistemas B2B para o mercado brasileiro** (WhatsApp-First, PIX BRCode Oficial Banco Central, XML NF-e, Bling, Nuvemshop, Olist/Tiny, Omie, RD Station, Kommo, n8n + Evolution API) + **15 Cloud Scrapers & AI Agents públicos na Apify Store**.
+Ecossistema completo de **120 Micro-Sistemas B2B para o mercado brasileiro** (WhatsApp-First, PIX BRCode Oficial Banco Central, XML NF-e, Bling, Nuvemshop, Olist/Tiny, Omie, RD Station, Kommo, n8n + Evolution API) + **15 Cloud Scrapers & AI Agents públicos na Apify Store**.
 
 👉 **Teste ao vivo agora (100% gratuito no navegador, conformidade LGPD):** https://ricardo-br-it.github.io/brasil-b2b-ecosystem/
 
@@ -47,3 +47,20 @@ Ecossistema completo de **105 Micro-Sistemas B2B para o mercado brasileiro** (Wh
 - [SaaS Competitor Pricing & Plan Tier Monitor](https://apify.com/ricardo_dev/saas-pricing-monitor)
 - [Technical SEO, JSON-LD Schema & Broken Link Auditor](https://apify.com/ricardo_dev/seo-cwv-schema-auditor)
 - [Website Tech Stack, Pixel & CRM Fingerprinter](https://apify.com/ricardo_dev/tech-stack-fingerprinter)
+
+## 💳 8. Gateways de Pagamento, Asaas, PIX & Conciliação BR (15 Micro-Softwares)
+- **Asaas Régua Anti-Calote & Cobrança no WhatsApp (Art. 42 CDC)** (`asaas-regua-anticalote-whatsapp`)
+- **Asaas Renegociador Automático 1-Clique: Desconto ou Parcelado** (`asaas-renegociador-1clique-desconto`)
+- **Auditor de Taxas, MDR & Antecipação Multi-Gateway (Asaas, MP, Stripe, Pagar.me)** (`auditor-taxas-antecipacao-multigateway`)
+- **Exportador Contábil Multi-Gateway para Conta Azul, Bling, Omie & Domínio** (`exportador-contabil-multigateway-erp`)
+- **Portal de Autoatendimento 2ª Via de Boleto & PIX por CPF/CNPJ** (`portal-segunda-via-cpf-cnpj`)
+- **Recuperador Inteligente de Cartão Recusado (Dunning & Fallback PIX no WhatsApp)** (`recuperador-cartao-recusado-dunning`)
+- **Orquestrador de Split Fiscal Automático (NF-e Produto vs. NFS-e Serviço + Retenções)** (`split-fiscal-nfe-nfse-retencoes`)
+- **Disparador Automático de Notas Fiscais Asaas → Focus NFe / eNotas** (`emissor-automatico-nfe-asaas-focus`)
+- **Gatekeeper de Acesso Asaas → Comunidades & Grupos VIP do WhatsApp** (`gatekeeper-asaas-whatsapp-comunidade`)
+- **Gatekeeper de Assinaturas Asaas & Kiwify → Cargos no Discord & Telegram** (`gatekeeper-asaas-telegram-discord-bot`)
+- **Gerador de Dossiê Anti-Chargeback em PDF para Disputas de Cartão** (`gerador-dossie-antichargeback-pdf`)
+- **Auditor Pré-Autorização de Risco & Validador de CPF na Receita Federal** (`auditor-risco-antifraude-score-br`)
+- **Extensão Chrome Overlay: Botão 'Cobrar no WhatsApp' no Painel do Asaas** (`chrome-overlay-asaas-cobranca-whatsapp`)
+- **Extensão Chrome Overlay: Modo Privacidade & Mascaramento LGPD no Asaas** (`chrome-overlay-asaas-modo-privacidade-lgpd`)
+- **Extrator de Cobranças Asaas para Excel Formatado em BRL & Gráfico de Inadimplência** (`extrator-relatorios-asaas-excel-formatado`)

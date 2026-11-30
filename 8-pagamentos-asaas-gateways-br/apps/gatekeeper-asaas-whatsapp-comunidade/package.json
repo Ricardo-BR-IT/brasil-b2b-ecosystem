@@ -1,0 +1,20 @@
+{
+  "name": "gatekeeper-asaas-whatsapp-comunidade",
+  "version": "1.0.0",
+  "description": "Adiciona o cliente ao grupo VIP assim que o pagamento é aprovado e remove automaticamente se a fatura vencer há mais de 5 dias.",
+  "main": "worker.js",
+  "scripts": {
+    "start": "wrangler dev",
+    "deploy": "wrangler deploy"
+  },
+  "keywords": [
+    "asaas",
+    "pagamentos",
+    "pix",
+    "webhook",
+    "b2b",
+    "brasil"
+  ],
+  "author": "Ricardo Vieira",
+  "license": "MIT"
+}

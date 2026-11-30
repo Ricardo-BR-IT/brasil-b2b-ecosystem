@@ -1,0 +1,20 @@
+{
+  "name": "auditor-risco-antifraude-score-br",
+  "version": "1.0.0",
+  "description": "Analisa situação cadastral do CPF na Receita, consistência de e-mail e velocidade de compra antes de aprovar pedidos de alto valor.",
+  "main": "worker.js",
+  "scripts": {
+    "start": "wrangler dev",
+    "deploy": "wrangler deploy"
+  },
+  "keywords": [
+    "asaas",
+    "pagamentos",
+    "pix",
+    "webhook",
+    "b2b",
+    "brasil"
+  ],
+  "author": "Ricardo Vieira",
+  "license": "MIT"
+}
