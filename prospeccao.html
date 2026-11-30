@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Cockpit de Vendas 1-Clique WhatsApp • Ecossistema B2B</title>
+  <style>
+    :root {
+      --bg: #090d16;
+      --card: #0f172a;
+      --border: #1e293b;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --accent: #10b981;
+      --cyan: #38bdf8;
+    }
+    body { margin: 0; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; background: var(--bg); color: var(--text); padding-bottom: 50px; }
+    header { background: #075e54; border-bottom: 1px solid #128c7e; padding: 24px 20px; }
+    .container { max-width: 1200px; margin: 0 auto; padding: 0 20px; }
+    h1 { margin: 0 0 6px 0; font-size: 24px; color: #fff; }
+    .lead-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(360px, 1fr)); gap: 16px; margin-top: 20px; }
+    .l-card { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 18px; display: flex; flex-direction: column; justify-content: space-between; }
+    .l-name { font-size: 16px; font-weight: 700; color: var(--cyan); margin-bottom: 4px; }
+    .l-meta { font-size: 12px; color: var(--muted); margin-bottom: 12px; }
+    .l-msg { background: #090d16; border: 1px solid #334155; border-radius: 8px; padding: 10px; font-size: 12px; color: #cbd5e1; line-height: 1.4; margin-bottom: 14px; white-space: pre-wrap; }
+    .btn-zap { background: #25d366; color: #090d16; font-weight: 800; border: none; padding: 10px; border-radius: 8px; width: 100%; cursor: pointer; font-size: 14px; display: flex; align-items: center; justify-content: center; gap: 8px; text-decoration: none; }
+    .btn-zap:hover { background: #1ebe5d; }
+    .filter-bar { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 20px; }
+    .filter-btn { background: #1e293b; color: #cbd5e1; border: 1px solid #334155; padding: 8px 14px; border-radius: 6px; cursor: pointer; font-size: 13px; }
+    .filter-btn.active { background: var(--accent); color: #090d16; border-color: var(--accent); font-weight: bold; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container">
+      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;">
+        <div>
+          <h1>🎯 Cockpit de Disparo 1-Clique WhatsApp (Prospecção Outbound B2B)</h1>
+          <p style="margin:0;color:#dcfce7;font-size:13px;">Abordagens validadas com método SPIN Selling direto para o decisor da empresa. Clique no botão para abrir o WhatsApp Web pronto para envio.</p>
+        </div>
+        <a href="index.html" style="background:#fff;color:#075e54;text-decoration:none;font-weight:bold;padding:8px 14px;border-radius:6px;font-size:13px;">← Voltar ao Portal</a>
+      </div>
+    </div>
+  </header>
+
+  <div class="container">
+    <div class="filter-bar">
+      <button class="filter-btn active" onclick="filterLeads('todos', this)">Todos os Nichos</button>
+      <button class="filter-btn" onclick="filterLeads('oficinas_mecanicas', this)">Oficinas Mecânicas</button>
+      <button class="filter-btn" onclick="filterLeads('clinicas_consultorios', this)">Clínicas & Consultórios</button>
+      <button class="filter-btn" onclick="filterLeads('academias', this)">Academias & Estúdios</button>
+      <button class="filter-btn" onclick="filterLeads('transportadoras', this)">Transportadoras</button>
+      <button class="filter-btn" onclick="filterLeads('contabilidades', this)">Escritórios Contábeis</button>
+    </div>
+
+    <div class="lead-grid" id="leadGrid"></div>
+  </div>
+
+  <script>
+    const LEADS = [
+      {
+        nome: "AUTO MECANICA PRECISAO LTDA",
+        nicho: "oficinas_mecanicas",
+        cidade: "São Paulo - SP",
+        telefone: "+5511987654321",
+        msg: "Olá, time da Auto Precisão! Tudo bem?\n\nVi que vocês são referência em mecânica na região. Implementamos recentemente uma Régua de Cobrança Anti-Calote com PIX Copia-e-Cola no WhatsApp para oficinas que recuperou mais de 60% de faturas e peças em atraso logo no 1º mês.\n\nVocês teriam 2 minutos para ver uma demonstração ao vivo e gratuita no navegador?\nhttps://ricardo-br-it.github.io/brasil-b2b-ecosystem/\n\nAbraços!"
+      },
+      {
+        nome: "CLINICA ODONTOLOGICA & SAUDE INTEGRADA",
+        nicho: "clinicas_consultorios",
+        cidade: "Rio de Janeiro - RJ",
+        telefone: "+5521998877665",
+        msg: "Olá, equipe da Clínica Integrada! Tudo bem?\n\nAtendemos diversas clínicas odontológicas e de estética com nosso Agendador Anti-Falta com Sinal PIX de 30% e cobrança humanizada no WhatsApp.\n\nVocês sofrem com faltas de pacientes ou mensalidades em atraso? Vale conferir o simulador gratuito:\nhttps://ricardo-br-it.github.io/brasil-b2b-ecosystem/\n\nSucesso!"
+      },
+      {
+        nome: "ACADEMIA FORCA & MOVIMENTO FIT",
+        nicho: "academias",
+        cidade: "Belo Horizonte - MG",
+        telefone: "+5531988776655",
+        msg: "Olá, gestores da Força & Movimento!\n\nSabemos que a inadimplência no início do mês impacta muito o caixa de academias e boxes. Nosso micro-software CobraZap envia o lembrete amigável no WhatsApp com o PIX com juros já calculados (Art. 42 CDC).\n\nDemonstração ao vivo em 3 segundos:\nhttps://ricardo-br-it.github.io/brasil-b2b-ecosystem/\n\nPodemos ajudar vocês a zerar isso hoje?"
+      },
+      {
+        nome: "LOGISTICA & TRANSPORTADORES BRASIL",
+        nicho: "transportadoras",
+        cidade: "Curitiba - PR",
+        telefone: "+5541991234567",
+        msg: "Olá, pessoal da Brasil Logística!\n\nVocês perdem muito tempo conferindo fretes e comprovantes de entrega? Temos um emissor e organizador de Laudos e Comprovantes em PDF com QR Code PIX que roda direto pelo WhatsApp.\n\nConfira sem compromisso:\nhttps://ricardo-br-it.github.io/brasil-b2b-ecosystem/\n\nGrande abraço!"
+      },
+      {
+        nome: "EXATA ASSESSORIA CONTABIL",
+        nicho: "contabilidades",
+        cidade: "Campinas - SP",
+        telefone: "+5519992345678",
+        msg: "Olá, sócios da Exata Contabilidade!\n\nTemos uma proposta de parceria com 30% a 40% de comissão recorrente para o escritório, liberando gratuitamente para sua equipe todos os nossos conversores de XML para Excel e extratos bancários OFX para o seu ERP.\n\nVeja os detalhes da proposta oficial:\nhttps://github.com/Ricardo-BR-IT/brasil-b2b-ecosystem/blob/main/PARCERIA_CONTABILIDADES_E_AGENCIAS.md\n\nPodemos conversar 5 minutos?"
+      }
+    ];
+
+    function renderLeads(list) {
+      const grid = document.getElementById('leadGrid');
+      grid.innerHTML = list.map(l => `
+        <div class="l-card">
+          <div>
+            <div class="l-name">${l.nome}</div>
+            <div class="l-meta">📍 ${l.cidade} • 📞 ${l.telefone}</div>
+            <div class="l-msg">${l.msg}</div>
+          </div>
+          <a class="btn-zap" href="https://web.whatsapp.com/send?phone=${l.telefone.replace(/\D/g, '')}&text=${encodeURIComponent(l.msg)}" target="_blank">
+            💬 Conversar no WhatsApp Web (1-Clique)
+          </a>
+        </div>
+      `).join('');
+    }
+
+    function filterLeads(nicho, btn) {
+      document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      if (nicho === 'todos') renderLeads(LEADS);
+      else renderLeads(LEADS.filter(l => l.nicho === nicho));
+    }
+
+    renderLeads(LEADS);
+  </script>
+</body>
+</html>
