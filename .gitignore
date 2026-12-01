@@ -13,5 +13,7 @@ credentials*.json
 *firebase-adminsdk*.json
 *secret*.json
 token.json
+leads_reais.json
+leads_reais.csv
 node_modules/
 __pycache__/

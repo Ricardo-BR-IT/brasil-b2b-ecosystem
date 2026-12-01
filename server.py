@@ -5,8 +5,11 @@ import socketserver
 import urllib.parse
 import urllib.request
 
+from agente_vendas_autonomo import ask_sales_agent, send_evolution_whatsapp
+
 PORT = 8788
 BASE_DIR = r"C:\Users\ricod\.gemini\antigravity\scratch\brasil-b2b-ecosystem-factory"
+CONVERSATION_STORE = {}
 
 
 def crc16_ccitt(data_str: str) -> str:
@@ -52,20 +55,30 @@ class BrasilB2BHandler(http.server.SimpleHTTPRequestHandler):
         self.send_response(status)
         self.send_header("Content-Type", "application/json; charset=utf-8")
         self.send_header("Access-Control-Allow-Origin", "*")
+        self.send_header("Access-Control-Allow-Headers", "Content-Type, Authorization")
+        self.send_header("Access-Control-Allow-Methods", "GET, POST, OPTIONS")
         self.send_header("Content-Length", str(len(raw)))
         self.end_headers()
         self.wfile.write(raw)
+
+    def do_OPTIONS(self):
+        self.send_response(204)
+        self.send_header("Access-Control-Allow-Origin", "*")
+        self.send_header("Access-Control-Allow-Headers", "Content-Type, Authorization")
+        self.send_header("Access-Control-Allow-Methods", "GET, POST, OPTIONS")
+        self.end_headers()
 
     def do_GET(self):
         parsed = urllib.parse.urlparse(self.path)
         if parsed.path == "/api/health":
             return self._send_json({
                 "status": "ONLINE",
-                "ecosystem": "Brasil B2B Ecosystem Factory (75 Micro-Sistemas)",
-                "pillars": 5,
-                "total_brazilian_apps": 75,
+                "ecosystem": "Brasil B2B Ecosystem Factory (120 Micro-Sistemas + Agente de Vendas IA)",
+                "pillars": 8,
+                "total_brazilian_apps": 120,
                 "total_global_apps": 137,
-                "grand_total_fleet": 212,
+                "grand_total_fleet": 257,
+                "sales_agent_endpoint": f"http://localhost:{PORT}/api/sales-agent/chat",
                 "whatsapp_webhook": f"http://localhost:{PORT}/api/whatsapp/webhook",
             })
         if parsed.path.startswith("/api/cnpj/"):
@@ -79,8 +92,43 @@ class BrasilB2BHandler(http.server.SimpleHTTPRequestHandler):
         return super().do_GET()
 
     def do_POST(self):
+        parsed = urllib.parse.urlparse(self.path)
         length = int(self.headers.get("Content-Length", "0"))
         body = json.loads(self.rfile.read(length).decode("utf-8") or "{}") if length > 0 else {}
+
+        if parsed.path in ("/api/sales-agent/chat", "/api/whatsapp/webhook"):
+            session_id = str(body.get("sessionId") or body.get("sender") or body.get("data", {}).get("key", {}).get("remoteJid") or "webchat_default")
+            msg = str(
+                body.get("message")
+                or body.get("text")
+                or body.get("data", {}).get("message", {}).get("conversation")
+                or body.get("data", {}).get("message", {}).get("extendedTextMessage", {}).get("text")
+                or ""
+            ).strip()
+            if not msg:
+                return self._send_json({"status": "ignored", "reason": "empty_message"})
+
+            history = CONVERSATION_STORE.setdefault(session_id, [])
+            agent_res = ask_sales_agent(msg, history)
+            history.append({"role": "user", "content": msg})
+            history.append({"role": "assistant", "content": agent_res["reply"]})
+            CONVERSATION_STORE[session_id] = history[-10:]
+
+            evo_status = None
+            if parsed.path == "/api/whatsapp/webhook" and "@" in session_id:
+                phone_digits = session_id.split("@")[0]
+                try:
+                    evo_status = send_evolution_whatsapp(phone_digits, agent_res["reply"])
+                except Exception as exc:
+                    evo_status = {"sent": False, "error": str(exc)}
+
+            return self._send_json({
+                "status": "OK",
+                "sessionId": session_id,
+                **agent_res,
+                "whatsapp_dispatch": evo_status
+            })
+
         text = body.get("text") or body.get("data", {}).get("message", {}).get("conversation") or "/orcamento Servico Manutencao R$ 450,00"
         sender = body.get("sender") or body.get("data", {}).get("key", {}).get("remoteJid") or "5511999999999"
         amount = float(body.get("amount", 450.0))
