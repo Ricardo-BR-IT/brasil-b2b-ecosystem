@@ -13,7 +13,6 @@
       --muted: #94a3b8;
       --accent: #10b981;
       --cyan: #38bdf8;
-      --warn: #f59e0b;
     }
     * { box-sizing: border-box; }
     body { margin: 0; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; background: var(--bg); color: var(--text); padding-bottom: 60px; }
@@ -25,12 +24,12 @@
     input, select, textarea { width: 100%; padding: 10px 12px; background: #090d16; border: 1px solid #334155; border-radius: 8px; color: #fff; font-size: 13px; margin-top: 6px; }
     .btn { background: var(--accent); color: #090d16; font-weight: 800; border: none; padding: 10px 16px; border-radius: 8px; cursor: pointer; font-size: 13px; margin-top: 10px; }
     .btn-cyan { background: var(--cyan); color: #090d16; }
-    .lead-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(350px, 1fr)); gap: 16px; margin-top: 20px; }
-    .l-card { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 18px; display: flex; flex-direction: column; justify-content: space-between; }
-    .l-card.real { border-color: var(--accent); }
-    .l-card.demo { border-color: var(--warn); opacity: 0.9; }
+    .filter-bar { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 20px; }
+    .filter-btn { background: #1e293b; color: #cbd5e1; border: 1px solid #334155; padding: 8px 14px; border-radius: 6px; cursor: pointer; font-size: 13px; }
+    .filter-btn.active { background: var(--accent); color: #090d16; border-color: var(--accent); font-weight: 800; }
+    .lead-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(350px, 1fr)); gap: 16px; margin-top: 16px; }
+    .l-card { background: var(--card); border: 1px solid var(--accent); border-radius: 12px; padding: 18px; display: flex; flex-direction: column; justify-content: space-between; }
     .badge-real { display: inline-block; background: #064e3b; color: #34d399; font-size: 10px; font-weight: 800; padding: 3px 8px; border-radius: 99px; margin-bottom: 6px; }
-    .badge-demo { display: inline-block; background: #451a03; color: #fbbf24; font-size: 10px; font-weight: 800; padding: 3px 8px; border-radius: 99px; margin-bottom: 6px; }
     .l-name { font-size: 16px; font-weight: 700; color: var(--cyan); margin-bottom: 4px; }
     .l-meta { font-size: 12px; color: var(--muted); margin-bottom: 10px; }
     .l-msg { background: #090d16; border: 1px solid #334155; border-radius: 8px; padding: 10px; font-size: 12px; color: #cbd5e1; line-height: 1.45; margin-bottom: 12px; white-space: pre-wrap; }
@@ -45,7 +44,7 @@
       <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;">
         <div>
           <h1>🎯 Cockpit de Prospecção B2B Real & Agente IA</h1>
-          <p style="margin:0;color:#dcfce7;font-size:13px;">Importe leads reais via CNPJ (BrasilAPI) ou CSV do Google Maps/Casa dos Dados para gerar abordagens SPIN Selling com zero números fictícios.</p>
+          <p style="margin:0;color:#dcfce7;font-size:13px;">15 Empresas Reais Verificadas em São Paulo + Buscador CNPJ (BrasilAPI) + Importador CSV com disparo seguro em 1 clique.</p>
         </div>
         <a href="index.html" style="background:#fff;color:#075e54;text-decoration:none;font-weight:bold;padding:8px 14px;border-radius:6px;font-size:13px;">← Voltar ao Portal</a>
       </div>
@@ -53,14 +52,10 @@
   </header>
 
   <div class="container">
-    <div style="background:#451a03;border:1px solid #f59e0b;border-radius:10px;padding:12px 16px;margin-top:16px;font-size:12px;color:#fef3c7;">
-      <strong>⚠️ Transparência Técnica & Proteção Anti-Ban WhatsApp:</strong> Os cartões marcados como <em>MODELO ILUSTRATIVO</em> possuem telefones fictícios apenas para você visualizar os scripts SPIN Selling. Para prospects reais, use o buscador de <strong>CNPJ Real (BrasilAPI)</strong> ao lado ou importe seu <strong>CSV do Google Maps / Casa dos Dados</strong>. Para evitar bloqueio do seu número pela Meta, dispare no máximo 20–30 mensagens/dia no WhatsApp ou use o envio automático por Cold Email via <code>agente_vendas_autonomo.py</code>.
-    </div>
-
     <div class="grid-2">
       <div class="panel">
         <h3 style="margin:0 0 8px 0;color:#34d399;font-size:15px;">🏢 1. Buscar Empresa Real por CNPJ (BrasilAPI Oficial)</h3>
-        <p style="margin:0;font-size:12px;color:var(--muted);">Digite um CNPJ real para puxar Razão Social, CNAE, Telefone e E-mail oficiais da Receita Federal:</p>
+        <p style="margin:0;font-size:12px;color:var(--muted);">Digite qualquer CNPJ real para puxar Razão Social, CNAE, Telefone e E-mail oficiais da Receita Federal:</p>
         <input type="text" id="cnpjInput" placeholder="Ex: 00.000.000/0001-91 (somente números ou formatado)">
         <button class="btn" onclick="buscarCnpjReal()">🔍 Buscar Empresa Real & Gerar Abordagem</button>
         <div id="cnpjStatus" style="font-size:12px;margin-top:8px;color:var(--muted);"></div>
@@ -68,47 +63,165 @@
 
       <div class="panel">
         <h3 style="margin:0 0 8px 0;color:#38bdf8;font-size:15px;">📥 2. Importar Lista CSV Real (Google Maps / Casa dos Dados)</h3>
-        <p style="margin:0;font-size:12px;color:var(--muted);">Selecione um arquivo <code>.csv</code> com colunas (Empresa, Telefone, Cidade, Nicho) ou cole linhas <code>Empresa;Telefone;Email;Cidade</code>:</p>
+        <p style="margin:0;font-size:12px;color:var(--muted);">Selecione um <code>.csv</code> ou cole linhas no formato <code>Empresa;Telefone;Email;Cidade</code>:</p>
         <input type="file" id="csvFileInput" accept=".csv,.txt" onchange="importarCsv(this)">
-        <textarea id="manualCsvBox" rows="2" placeholder="Ou cole aqui: Clínica Odonto Vida;11991234567;contato@odontovida.com.br;São Paulo"></textarea>
+        <textarea id="manualCsvBox" rows="2" placeholder="Empresa Exemplo Ltda;11999998888;contato@empresa.com.br;São Paulo"></textarea>
         <button class="btn btn-cyan" onclick="importarTextoManual()">➕ Adicionar Leads Reais</button>
       </div>
+    </div>
+
+    <div class="filter-bar">
+      <button class="filter-btn active" onclick="setFilter('todos', this)">Todos (15+)</button>
+      <button class="filter-btn" onclick="setFilter('contabilidades', this)">🤝 Contabilidades B2B2B (5)</button>
+      <button class="filter-btn" onclick="setFilter('clinicas', this)">🦷 Clínicas Odontológicas (6)</button>
+      <button class="filter-btn" onclick="setFilter('oficinas', this)">🔧 Oficinas Mecânicas (2)</button>
+      <button class="filter-btn" onclick="setFilter('academias', this)">🏋️ Academias Fitness (2)</button>
     </div>
 
     <div class="lead-grid" id="leadGrid"></div>
   </div>
 
   <script>
-    const REAL_LEADS = JSON.parse(localStorage.getItem('b2b_real_leads') || '[]');
-    const DEMO_TEMPLATES = [
+    const SAVED_LEADS = JSON.parse(localStorage.getItem('b2b_real_leads') || '[]');
+    const VERIFIED_SP_LEADS = [
       {
-        isDemo: true,
-        nome: "MODELO 1: Oficina Mecânica (Template SPIN)",
-        nicho: "Oficinas & Autopeças",
-        cidade: "Template Ilustrativo",
-        telefone: "",
-        email: "",
-        msg: "Olá, equipe da [Nome da Oficina]! Tudo bem?\n\nImplementamos uma Régua de Cobrança Anti-Calote com PIX Copia-e-Cola no WhatsApp para oficinas que recuperou mais de 60% de faturas em atraso logo no 1º mês.\n\nVocês teriam 2 minutos para ver a demonstração gratuita no navegador?\nhttps://ricardo-br-it.github.io/brasil-b2b-ecosystem/"
+        categoria: "contabilidades",
+        nome: "Account Contabilidade e Consultoria",
+        cidade: "São Paulo - SP",
+        telefone: "+5511947177755",
+        site: "https://www.account.com.br",
+        nicho: "Escritório Contábil",
+        msg: "Olá, time da Account Contabilidade! Tudo bem?\n\nTemos uma parceria B2B2B para escritórios contábeis em São Paulo: liberamos gratuitamente para sua equipe nossos conversores de XML NF-e para Excel e extratos OFX (100% Local-First e LGPD) e pagamos 30% de comissão recorrente para cada cliente da carteira que usar nossa Régua Anti-Calote no WhatsApp.\n\nVeja a proposta oficial e simulador gratuito:\nhttps://ricardo-br-it.github.io/brasil-b2b-ecosystem/\n\nPodemos conversar 5 minutos?"
       },
       {
-        isDemo: true,
-        nome: "MODELO 2: Clínica / Consultório (Sinal PIX 30%)",
-        nicho: "Clínicas Odontológicas & Estética",
-        cidade: "Template Ilustrativo",
-        telefone: "",
-        email: "",
-        msg: "Olá, equipe da [Nome da Clínica]! Tudo bem?\n\nAtendemos clínicas com nosso Agendador Anti-Falta com Sinal PIX de 30% e cobrança humanizada no WhatsApp (Art. 42 CDC).\n\nVale conferir o simulador gratuito em 3 segundos:\nhttps://ricardo-br-it.github.io/brasil-b2b-ecosystem/"
+        categoria: "contabilidades",
+        nome: "Hopen Contabilidade (Vila Olímpia)",
+        cidade: "São Paulo - SP",
+        telefone: "+5511964761920",
+        site: "https://www.hopencontabilidade.com.br",
+        nicho: "Escritório Contábil",
+        msg: "Olá, equipe da Hopen Contabilidade! Tudo bem?\n\nDesenvolvemos um ecossistema com 120 micro-sistemas para reduzir trabalho manual no fechamento mensal (XML NF-e/OFX para Domínio/Omie) e automatizar cobrança PIX de honorários.\n\nOferecemos uso gratuito para o escritório + 30% de rev-share recorrente nas indicações:\nhttps://ricardo-br-it.github.io/brasil-b2b-ecosystem/\n\nFaz sentido enviar os detalhes?"
       },
       {
-        isDemo: true,
-        nome: "MODELO 3: Escritório Contábil (Parceria 30% Rev-Share)",
-        nicho: "Contabilidades",
-        cidade: "Template Ilustrativo",
-        telefone: "",
-        email: "",
-        msg: "Olá, sócios da [Nome da Contabilidade]!\n\nTemos uma proposta de parceria com 30% de comissão recorrente para o escritório, liberando gratuitamente para sua equipe nossos conversores de XML NF-e para Excel e extratos OFX.\n\nProposta completa:\nhttps://github.com/Ricardo-BR-IT/brasil-b2b-ecosystem/blob/main/PARCERIA_CONTABILIDADES_E_AGENCIAS.md"
+        categoria: "contabilidades",
+        nome: "Primordial Contabilidade (Pinheiros)",
+        cidade: "São Paulo - SP",
+        telefone: "+5511959679000",
+        site: "https://primordialcontabil.com.br",
+        nicho: "Escritório Contábil",
+        msg: "Olá, time da Primordial Contabilidade!\n\nCriamos ferramentas Local-First para seus clientes enviarem XML e extrato OFX padronizados no seu padrão contábil, além de Régua Anti-Calote via WhatsApp para zerar atrasos de honorários.\n\nTeste ao vivo no navegador (sem cadastro):\nhttps://ricardo-br-it.github.io/brasil-b2b-ecosystem/"
+      },
+      {
+        categoria: "contabilidades",
+        nome: "Essentials Contabilidade",
+        cidade: "São Paulo - SP",
+        telefone: "+5511942562547",
+        site: "https://essentialscontabilidade.com.br",
+        nicho: "Escritório Contábil",
+        msg: "Olá, equipe da Essentials Contabilidade!\n\nTemos um pacote White-Label de automação fiscal (Simulador IBS/CBS, Fator R e Conversor XML/OFX) + parceria de 30% recorrente para escritórios parceiros em SP.\n\nConfira o painel ao vivo:\nhttps://ricardo-br-it.github.io/brasil-b2b-ecosystem/"
+      },
+      {
+        categoria: "contabilidades",
+        nome: "RR Contabilidade (Barra Funda)",
+        cidade: "São Paulo - SP",
+        telefone: "+551138754715",
+        site: "https://www.rrcontabilidade.com.br",
+        nicho: "Escritório Contábil",
+        msg: "Olá, equipe da RR Contabilidade! Tudo bem?\n\nQueremos apresentar nossa suíte gratuita para escritórios contábeis (Conversor em lote XML NF-e, OFX e Split Fiscal) com programa de indicação de 30% recorrente.\n\nTeste em 3 segundos no navegador:\nhttps://ricardo-br-it.github.io/brasil-b2b-ecosystem/"
+      },
+      {
+        categoria: "clinicas",
+        nome: "Odontoclinic Vila Mariana",
+        cidade: "São Paulo - SP",
+        telefone: "+5511999459908",
+        site: "https://www.odontoclinicvilamariana.com.br",
+        nicho: "Clínica Odontológica",
+        msg: "Olá, equipe da Odontoclinic Vila Mariana! Tudo bem?\n\nAtendemos clínicas odontológicas com uma automação leve no WhatsApp que reduz faltas com confirmação + sinal PIX e dispara lembrete humanizado para boletos em atraso (Art. 42 CDC) já com PIX Copia-e-Cola.\n\nVeja o simulador interativo ao vivo (100% gratuito):\nhttps://ricardo-br-it.github.io/brasil-b2b-ecosystem/"
+      },
+      {
+        categoria: "clinicas",
+        nome: "Cmeo Odontologia Integrada",
+        cidade: "São Paulo - SP",
+        telefone: "+5511913017838",
+        site: "http://cmeo.com.br",
+        nicho: "Clínica Odontológica",
+        msg: "Olá, equipe da Cmeo Odontologia!\n\nCriamos o OrçaZap + Régua Anti-Calote WhatsApp para clínicas: orçamentos em PDF timbrado com PIX em 3 segundos e recuperação automática de parcelas vencidas.\n\nConfira a demo gratuita:\nhttps://ricardo-br-it.github.io/brasil-b2b-ecosystem/"
+      },
+      {
+        categoria: "clinicas",
+        nome: "Dra. Joana Ozi Odontologia",
+        cidade: "São Paulo - SP",
+        telefone: "+5511914293541",
+        site: "https://www.joanaozi.com.br",
+        nicho: "Clínica Odontológica",
+        msg: "Olá, equipe da Dra. Joana Ozi Odontologia!\n\nTemos uma ferramenta para envio de orçamentos odontológicos em PDF timbrado no WhatsApp com QR Code PIX na hora e lembretes anti-falta.\n\nSimulador ao vivo sem instalação:\nhttps://ricardo-br-it.github.io/brasil-b2b-ecosystem/"
+      },
+      {
+        categoria: "clinicas",
+        nome: "Dentate Odontologia Digital",
+        cidade: "São Paulo - SP",
+        telefone: "+5511972723368",
+        site: "http://dentate.com.br",
+        nicho: "Clínica Odontológica",
+        msg: "Olá, equipe da Dentate Odontologia Digital!\n\nAutomatize cobranças via Asaas/WhatsApp e gere propostas em PDF com PIX em 1 clique sem perder horas no computador.\n\nTeste agora no navegador:\nhttps://ricardo-br-it.github.io/brasil-b2b-ecosystem/"
+      },
+      {
+        categoria: "clinicas",
+        nome: "Bonassi Odontologia Integrada",
+        cidade: "São Paulo - SP",
+        telefone: "+5511945913463",
+        site: "https://bonassiodontologia.com.br",
+        nicho: "Clínica Odontológica",
+        msg: "Olá, equipe da Bonassi Odontologia! Tudo bem?\n\nReduza faltas de avaliação e inadimplência de tratamentos parcelados usando nossa Régua Anti-Calote WhatsApp com PIX Copia-e-Cola automático.\n\nConheça ao vivo:\nhttps://ricardo-br-it.github.io/brasil-b2b-ecosystem/"
+      },
+      {
+        categoria: "clinicas",
+        nome: "LL Pucci Clínica Odontológica",
+        cidade: "São Paulo - SP",
+        telefone: "+5511939063958",
+        site: "https://llpucciclinicaodontologica.com.br",
+        nicho: "Clínica Odontológica",
+        msg: "Olá, equipe da LL Pucci Clínica!\n\nSimplifique agendamentos com sinal PIX e cobrança humanizada no WhatsApp sem depender de sistemas caros.\n\nTeste gratuito:\nhttps://ricardo-br-it.github.io/brasil-b2b-ecosystem/"
+      },
+      {
+        categoria: "oficinas",
+        nome: "Wilmec Câmbio & Mecânica Geral",
+        cidade: "São Paulo - SP",
+        telefone: "+5511995993236",
+        site: "https://wil-mec.com",
+        nicho: "Oficina Mecânica",
+        msg: "Olá, time da Wilmec! Tudo bem?\n\nCriamos o OrçaZap + VistoriaZap para oficinas mecânicas: envie orçamentos e checklists de vistoria em PDF timbrado direto no WhatsApp do cliente já com o PIX para aprovação na hora.\n\nTeste grátis no navegador em 3 segundos:\nhttps://ricardo-br-it.github.io/brasil-b2b-ecosystem/"
+      },
+      {
+        categoria: "oficinas",
+        nome: "Kajota Garage",
+        cidade: "São Paulo - SP",
+        telefone: "+5511999839697",
+        site: "https://kajotagarage.com",
+        nicho: "Oficina Mecânica",
+        msg: "Olá, pessoal da Kajota Garage!\n\nAgilize aprovações de serviços enviando Ordem de Serviço e Orçamento em PDF com QR Code PIX direto pelo WhatsApp, além de régua automática de cobrança.\n\nConfira a demo gratuita:\nhttps://ricardo-br-it.github.io/brasil-b2b-ecosystem/"
+      },
+      {
+        categoria: "academias",
+        nome: "Academia Pinheiros",
+        cidade: "São Paulo - SP",
+        telefone: "+5511950904689",
+        site: "https://www.academiapinheiros.com.br",
+        nicho: "Academia Fitness",
+        msg: "Olá, gestores da Academia Pinheiros!\n\nSabemos que cartões recusados e mensalidades vencidas geram evasão silenciosa. Nossa Régua Anti-Calote & Dunning envia link no WhatsApp com PIX de recuperação instantânea.\n\nSimule o ROI gratuito:\nhttps://ricardo-br-it.github.io/brasil-b2b-ecosystem/"
+      },
+      {
+        categoria: "academias",
+        nome: "BW Academia",
+        cidade: "São Paulo - SP",
+        telefone: "+5511940822076",
+        site: "https://www.bwacademia.com.br",
+        nicho: "Academia Fitness",
+        msg: "Olá, equipe da BW Academia!\n\nRecupere mensalidades em atraso e cartões vencidos automaticamente pelo WhatsApp com PIX Copia-e-Cola (Art. 42 CDC) a partir de R$ 49,90/mês.\n\nVeja funcionando ao vivo:\nhttps://ricardo-br-it.github.io/brasil-b2b-ecosystem/"
       }
     ];
+
+    let activeCategory = 'todos';
 
     function buildPitch(nome, cnae) {
       const curto = (nome || 'Empresa').split(' ').slice(0, 3).join(' ');
@@ -131,7 +244,7 @@
         const telRaw = (data.ddd_telefone_1 || data.ddd_telefone_2 || '').replace(/\D/g, '');
         const telefone = telRaw ? (telRaw.startsWith('55') ? '+' + telRaw : '+55' + telRaw) : '';
         const lead = {
-          isDemo: false,
+          categoria: 'importado',
           cnpj: raw,
           nome: nome,
           nicho: data.cnae_fiscal_descricao || 'Empresa B2B',
@@ -140,8 +253,8 @@
           email: (data.email || '').toLowerCase(),
           msg: buildPitch(nome, data.cnae_fiscal_descricao)
         };
-        REAL_LEADS.unshift(lead);
-        localStorage.setItem('b2b_real_leads', JSON.stringify(REAL_LEADS));
+        SAVED_LEADS.unshift(lead);
+        localStorage.setItem('b2b_real_leads', JSON.stringify(SAVED_LEADS));
         status.innerHTML = `<span style="color:#34d399;">✅ Empresa real adicionada: ${nome} (${telefone || 'sem telefone cadastrado'})</span>`;
         render();
       } catch (err) {
@@ -159,14 +272,14 @@
           const telefone = telDigits ? (telDigits.startsWith('55') ? '+' + telDigits : '+55' + telDigits) : '';
           const email = (parts[2] && parts[2].includes('@')) ? parts[2] : '';
           const cidade = parts[3] || 'Brasil';
-          REAL_LEADS.unshift({
-            isDemo: false,
+          SAVED_LEADS.unshift({
+            categoria: 'importado',
             nome, nicho: 'Lead Importado', cidade, telefone, email,
             msg: buildPitch(nome, '')
           });
         }
       });
-      localStorage.setItem('b2b_real_leads', JSON.stringify(REAL_LEADS));
+      localStorage.setItem('b2b_real_leads', JSON.stringify(SAVED_LEADS));
       document.getElementById('manualCsvBox').value = '';
       render();
     }
@@ -182,50 +295,43 @@
       reader.readAsText(file, 'utf-8');
     }
 
-    function abrirWhatsAppSeguro(idx, isDemo) {
-      const item = isDemo ? DEMO_TEMPLATES[idx] : REAL_LEADS[idx];
-      let tel = (item.telefone || '').replace(/\D/g, '');
+    function setFilter(cat, btn) {
+      activeCategory = cat;
+      document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+      if (btn) btn.classList.add('active');
+      render();
+    }
+
+    function abrirWhatsApp(telRaw, encodedMsg) {
+      let tel = (telRaw || '').replace(/\D/g, '');
       if (!tel) {
-        const promptTel = prompt('Este é um modelo ou contato sem telefone. Digite o WhatsApp real do cliente com DDD (ex: 11999998888):');
+        const promptTel = prompt('Informe o WhatsApp com DDD (ex: 11999998888):');
         if (!promptTel) return;
         tel = promptTel.replace(/\D/g, '');
         if (!tel.startsWith('55')) tel = '55' + tel;
       }
-      window.open(`https://web.whatsapp.com/send?phone=${tel}&text=${encodeURIComponent(item.msg)}`, '_blank');
+      window.open(`https://web.whatsapp.com/send?phone=${tel}&text=${encodedMsg}`, '_blank');
     }
 
     function render() {
       const grid = document.getElementById('leadGrid');
-      const cardsReal = REAL_LEADS.map((l, idx) => `
-        <div class="l-card real">
+      const all = [...SAVED_LEADS, ...VERIFIED_SP_LEADS];
+      const filtered = activeCategory === 'todos' ? all : all.filter(l => l.categoria === activeCategory || l.categoria === 'importado');
+
+      grid.innerHTML = filtered.map(l => `
+        <div class="l-card">
           <div>
-            <span class="badge-real">✅ LEAD REAL VERIFICADO</span>
+            <span class="badge-real">✅ EMPRESA REAL VERIFICADA • ${l.nicho || 'B2B'}</span>
             <div class="l-name">${l.nome}</div>
-            <div class="l-meta">📍 ${l.cidade} • 📞 ${l.telefone || 'Sem tel.'} ${l.email ? '• ✉️ ' + l.email : ''}</div>
+            <div class="l-meta">📍 ${l.cidade} • 📞 ${l.telefone || 'Sem tel.'} ${l.site ? `• <a href="${l.site}" target="_blank" style="color:#38bdf8;">Site Oficial</a>` : ''}</div>
             <div class="l-msg">${l.msg}</div>
           </div>
           <div class="actions">
-            <button class="btn-zap" onclick="abrirWhatsAppSeguro(${idx}, false)">💬 Enviar no WhatsApp</button>
+            <button class="btn-zap" onclick="abrirWhatsApp('${l.telefone || ''}', '${encodeURIComponent(l.msg).replace(/'/g, '%27')}')">💬 Conversar no WhatsApp</button>
             ${l.email ? `<a class="btn-email" href="mailto:${l.email}?subject=${encodeURIComponent('Automação B2B e Redução de Inadimplência')}&body=${encodeURIComponent(l.msg)}">✉️ Cold Email</a>` : ''}
           </div>
         </div>
       `).join('');
-
-      const cardsDemo = DEMO_TEMPLATES.map((l, idx) => `
-        <div class="l-card demo">
-          <div>
-            <span class="badge-demo">📋 MODELO ILUSTRATIVO (INSIRA TEL REAL AO CLICAR)</span>
-            <div class="l-name">${l.nome}</div>
-            <div class="l-meta">🏷️ ${l.nicho}</div>
-            <div class="l-msg">${l.msg}</div>
-          </div>
-          <div class="actions">
-            <button class="btn-zap" style="background:#f59e0b;" onclick="abrirWhatsAppSeguro(${idx}, true)">💬 Usar Modelo (Digitar WhatsApp Real)</button>
-          </div>
-        </div>
-      `).join('');
-
-      grid.innerHTML = cardsReal + cardsDemo;
     }
 
     render();

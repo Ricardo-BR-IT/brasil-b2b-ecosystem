@@ -17,7 +17,7 @@ BASE_DIR = os.path.dirname(os.path.abspath(__file__))
 PIX_KEY = os.getenv("PIX_KEY", "ec3fec13-32ad-409a-9625-0ced9c347bda")
 NINEROUTER_URL = os.getenv("NINEROUTER_URL", "http://localhost:20128/v1").rstrip("/")
 NINEROUTER_KEY = os.getenv("NINEROUTER_API_KEY", "")
-NINEROUTER_MODEL = os.getenv("NINEROUTER_MODEL", "FREELLM")
+NINEROUTER_MODEL = os.getenv("NINEROUTER_MODEL", "groq/openai/gpt-oss-120b")
 
 SYSTEM_PROMPT = """Você é o Consultor Sênior de Vendas B2B da Ricardo Vieira Forge Cloud (Ecossistema B2B Brasil — 120 Micro-Softwares em 8 Fábricas).
 Seu objetivo é atender empresários brasileiros pelo chat/WhatsApp com cordialidade, agilidade e foco em ROI, diagnosticando a dor e fechando a assinatura via PIX.
@@ -137,7 +137,8 @@ def deterministic_closer_reply(user_message: str) -> dict:
 
 
 def ask_sales_agent(user_message: str, history: list = None) -> dict:
-    """Chama o cérebro de vendas no 9Router AI Gateway com fallback determinístico."""
+    """Chama o cérebro de vendas no 9Router AI Gateway com failover multi-modelo e fallback determinístico."""
+    import re
     if not NINEROUTER_KEY:
         return deterministic_closer_reply(user_message)
 
@@ -146,44 +147,59 @@ def ask_sales_agent(user_message: str, history: list = None) -> dict:
         messages.extend(history[-6:])
     messages.append({"role": "user", "content": user_message})
 
-    payload = {
-        "model": NINEROUTER_MODEL,
-        "messages": messages,
-        "temperature": 0.4,
-        "max_tokens": 450
-    }
-    try:
-        req = urllib.request.Request(
-            f"{NINEROUTER_URL}/chat/completions",
-            data=json.dumps(payload).encode("utf-8"),
-            headers={
-                "Content-Type": "application/json",
-                "Authorization": f"Bearer {NINEROUTER_KEY}"
-            },
-            method="POST"
-        )
-        with urllib.request.urlopen(req, timeout=15) as resp:
-            data = json.loads(resp.read().decode("utf-8"))
-            reply_text = data["choices"][0]["message"]["content"]
+    candidates = []
+    for m_name in (NINEROUTER_MODEL, "groq/openai/gpt-oss-120b", "FREELLM"):
+        if m_name and m_name not in candidates:
+            candidates.append(m_name)
 
-            # Processar tag [GERAR_PIX:VALOR:TXID] caso o modelo decida fechar a venda
-            pix_brcode = None
-            import re
-            m = re.search(r"\[GERAR_PIX:([0-9.]+):([A-Za-z0-9]+)\]", reply_text)
-            if m:
-                amt = float(m.group(1))
-                txid = m.group(2)
-                pix_brcode = generate_pix_brcode(amt, txid)
-                reply_text = re.sub(
-                    r"\[GERAR_PIX:[^\]]+\]",
-                    f"\n🔐 *PIX Copia-e-Cola Oficial (R$ {amt:.2f}):*\n`{pix_brcode}`",
-                    reply_text
-                )
-            return {"reply": reply_text, "pix_brcode": pix_brcode, "engine": f"9router:{NINEROUTER_MODEL}"}
-    except Exception as e:
-        res = deterministic_closer_reply(user_message)
-        res["fallback_reason"] = str(e)
-        return res
+    last_err = None
+    for model_name in candidates:
+        payload = {
+            "model": model_name,
+            "messages": messages,
+            "stream": False,
+            "temperature": 0.4,
+            "max_tokens": 750
+        }
+        try:
+            req = urllib.request.Request(
+                f"{NINEROUTER_URL}/chat/completions",
+                data=json.dumps(payload).encode("utf-8"),
+                headers={
+                    "Content-Type": "application/json",
+                    "Authorization": f"Bearer {NINEROUTER_KEY}"
+                },
+                method="POST"
+            )
+            with urllib.request.urlopen(req, timeout=10) as resp:
+                raw_body = resp.read().decode("utf-8").strip()
+                first_line = raw_body.splitlines()[0]
+                if first_line.startswith("data:"):
+                    first_line = first_line[5:].strip()
+                data = json.loads(raw_body if raw_body.startswith("{") and raw_body.count("\n") == 0 else first_line)
+                reply_text = (data["choices"][0]["message"].get("content") or "").strip()
+                if not reply_text:
+                    raise ValueError("Resposta vazia do modelo")
+
+                pix_brcode = None
+                m = re.search(r"\[GERAR_PIX:([0-9.]+):([A-Za-z0-9]+)\]", reply_text)
+                if m:
+                    amt = float(m.group(1))
+                    txid = m.group(2)
+                    pix_brcode = generate_pix_brcode(amt, txid)
+                    reply_text = re.sub(
+                        r"\[GERAR_PIX:[^\]]+\]",
+                        f"\n🔐 *PIX Copia-e-Cola Oficial (R$ {amt:.2f}):*\n`{pix_brcode}`",
+                        reply_text
+                    )
+                return {"reply": reply_text, "pix_brcode": pix_brcode, "engine": f"9router:{model_name}"}
+        except Exception as e:
+            last_err = str(e)
+            continue
+
+    res = deterministic_closer_reply(user_message)
+    res["fallback_reason"] = last_err
+    return res
 
 
 def enrich_real_cnpj(cnpj: str) -> dict:
