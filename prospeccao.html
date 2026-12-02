@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Cockpit de Prospecção Real & Agente IA B2B • Ecossistema B2B</title>
+  <title>Mini-CRM de Prospecção B2B Real & Follow-Up • Ecossistema B2B</title>
   <style>
     :root {
       --bg: #090d16;
@@ -13,29 +13,42 @@
       --muted: #94a3b8;
       --accent: #10b981;
       --cyan: #38bdf8;
+      --amber: #f59e0b;
     }
     * { box-sizing: border-box; }
-    body { margin: 0; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; background: var(--bg); color: var(--text); padding-bottom: 60px; }
-    header { background: linear-gradient(135deg, #075e54 0%, #0f172a 85%); border-bottom: 1px solid #128c7e; padding: 24px 20px; }
-    .container { max-width: 1200px; margin: 0 auto; padding: 0 20px; }
+    body { margin: 0; font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; background: var(--bg); color: var(--text); padding-bottom: 70px; }
+    header { background: linear-gradient(135deg, #075e54 0%, #0f172a 85%); border-bottom: 1px solid #128c7e; padding: 22px 20px; }
+    .container { max-width: 1240px; margin: 0 auto; padding: 0 20px; }
     h1 { margin: 0 0 6px 0; font-size: 24px; color: #fff; }
-    .panel { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 18px; margin-top: 20px; }
+    .kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 12px; margin-top: 16px; }
+    .kpi { background: rgba(15, 23, 42, 0.85); border: 1px solid #334155; border-radius: 10px; padding: 12px 14px; }
+    .kpi .num { font-size: 22px; font-weight: 800; color: #34d399; }
+    .kpi .lbl { font-size: 11px; color: var(--muted); }
+    .panel { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 18px; margin-top: 18px; }
     .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 16px; }
     input, select, textarea { width: 100%; padding: 10px 12px; background: #090d16; border: 1px solid #334155; border-radius: 8px; color: #fff; font-size: 13px; margin-top: 6px; }
     .btn { background: var(--accent); color: #090d16; font-weight: 800; border: none; padding: 10px 16px; border-radius: 8px; cursor: pointer; font-size: 13px; margin-top: 10px; }
     .btn-cyan { background: var(--cyan); color: #090d16; }
-    .filter-bar { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 20px; }
+    .filter-bar { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 18px; }
     .filter-btn { background: #1e293b; color: #cbd5e1; border: 1px solid #334155; padding: 8px 14px; border-radius: 6px; cursor: pointer; font-size: 13px; }
     .filter-btn.active { background: var(--accent); color: #090d16; border-color: var(--accent); font-weight: 800; }
     .lead-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(350px, 1fr)); gap: 16px; margin-top: 16px; }
-    .l-card { background: var(--card); border: 1px solid var(--accent); border-radius: 12px; padding: 18px; display: flex; flex-direction: column; justify-content: space-between; }
-    .badge-real { display: inline-block; background: #064e3b; color: #34d399; font-size: 10px; font-weight: 800; padding: 3px 8px; border-radius: 99px; margin-bottom: 6px; }
+    .l-card { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 18px; display: flex; flex-direction: column; justify-content: space-between; }
+    .l-card.status-novo { border-color: #1e293b; }
+    .l-card.status-enviado { border-color: var(--cyan); }
+    .l-card.status-respondeu { border-color: var(--amber); }
+    .l-card.status-fechado { border-color: var(--accent); box-shadow: 0 0 18px rgba(16,185,129,0.2); }
+    .card-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 6px; }
+    .badge-real { display: inline-block; background: #064e3b; color: #34d399; font-size: 10px; font-weight: 800; padding: 3px 8px; border-radius: 99px; }
+    .status-select { width: auto; margin-top: 0; padding: 4px 8px; font-size: 11px; border-radius: 6px; font-weight: 700; }
     .l-name { font-size: 16px; font-weight: 700; color: var(--cyan); margin-bottom: 4px; }
     .l-meta { font-size: 12px; color: var(--muted); margin-bottom: 10px; }
     .l-msg { background: #090d16; border: 1px solid #334155; border-radius: 8px; padding: 10px; font-size: 12px; color: #cbd5e1; line-height: 1.45; margin-bottom: 12px; white-space: pre-wrap; }
-    .actions { display: flex; gap: 8px; flex-wrap: wrap; }
-    .btn-zap { flex: 1; background: #25d366; color: #090d16; font-weight: 800; border: none; padding: 10px; border-radius: 8px; cursor: pointer; font-size: 13px; text-align: center; text-decoration: none; }
-    .btn-email { background: #38bdf8; color: #090d16; font-weight: 800; border: none; padding: 10px 12px; border-radius: 8px; cursor: pointer; font-size: 12px; text-decoration: none; }
+    .actions { display: flex; gap: 6px; flex-wrap: wrap; }
+    .btn-zap { flex: 1; background: #25d366; color: #090d16; font-weight: 800; border: none; padding: 9px 10px; border-radius: 8px; cursor: pointer; font-size: 12px; text-align: center; text-decoration: none; min-width: 140px; }
+    .btn-followup { background: #1e293b; color: #f8fafc; border: 1px solid #334155; font-weight: 700; padding: 9px 10px; border-radius: 8px; cursor: pointer; font-size: 12px; }
+    .btn-copy { background: #334155; color: #f8fafc; border: none; font-weight: 700; padding: 9px 10px; border-radius: 8px; cursor: pointer; font-size: 12px; }
+    .btn-email { background: #38bdf8; color: #090d16; font-weight: 800; border: none; padding: 9px 10px; border-radius: 8px; cursor: pointer; font-size: 12px; text-decoration: none; }
   </style>
 </head>
 <body>
@@ -43,10 +56,20 @@
     <div class="container">
       <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;">
         <div>
-          <h1>🎯 Cockpit de Prospecção B2B Real & Agente IA</h1>
-          <p style="margin:0;color:#dcfce7;font-size:13px;">15 Empresas Reais Verificadas em São Paulo + Buscador CNPJ (BrasilAPI) + Importador CSV com disparo seguro em 1 clique.</p>
+          <h1>🎯 Mini-CRM & Cockpit de Prospecção B2B Real</h1>
+          <p style="margin:0;color:#dcfce7;font-size:13px;">18 Empresas Reais Verificadas (SP, RJ, PR) + Buscador CNPJ BrasilAPI + Follow-Up D+2 & Controle de Pipeline.</p>
         </div>
-        <a href="index.html" style="background:#fff;color:#075e54;text-decoration:none;font-weight:bold;padding:8px 14px;border-radius:6px;font-size:13px;">← Voltar ao Portal</a>
+        <div style="display:flex;gap:8px;">
+          <a href="checkout.html" style="background:#10b981;color:#090d16;text-decoration:none;font-weight:bold;padding:8px 14px;border-radius:6px;font-size:13px;">💳 Checkout PIX</a>
+          <a href="index.html" style="background:#fff;color:#075e54;text-decoration:none;font-weight:bold;padding:8px 14px;border-radius:6px;font-size:13px;">← Voltar ao Portal</a>
+        </div>
+      </div>
+
+      <div class="kpis">
+        <div class="kpi"><div class="num" id="kpiTotal">0</div><div class="lbl">Empresas Reais no Funil</div></div>
+        <div class="kpi"><div class="num" id="kpiEnviado" style="color:#38bdf8;">0</div><div class="lbl">Contatados (WhatsApp/Email)</div></div>
+        <div class="kpi"><div class="num" id="kpiRespondeu" style="color:#f59e0b;">0</div><div class="lbl">Em Negociação / Respondeu</div></div>
+        <div class="kpi"><div class="num" id="kpiFechado" style="color:#10b981;">0</div><div class="lbl">Assinaturas Fechadas (PIX)</div></div>
       </div>
     </div>
   </header>
@@ -71,8 +94,8 @@
     </div>
 
     <div class="filter-bar">
-      <button class="filter-btn active" onclick="setFilter('todos', this)">Todos (15+)</button>
-      <button class="filter-btn" onclick="setFilter('contabilidades', this)">🤝 Contabilidades B2B2B (5)</button>
+      <button class="filter-btn active" onclick="setFilter('todos', this)">Todos</button>
+      <button class="filter-btn" onclick="setFilter('contabilidades', this)">🤝 Contabilidades B2B2B (8)</button>
       <button class="filter-btn" onclick="setFilter('clinicas', this)">🦷 Clínicas Odontológicas (6)</button>
       <button class="filter-btn" onclick="setFilter('oficinas', this)">🔧 Oficinas Mecânicas (2)</button>
       <button class="filter-btn" onclick="setFilter('academias', this)">🏋️ Academias Fitness (2)</button>
@@ -83,8 +106,11 @@
 
   <script>
     const SAVED_LEADS = JSON.parse(localStorage.getItem('b2b_real_leads') || '[]');
-    const VERIFIED_SP_LEADS = [
+    const LEAD_STATUS = JSON.parse(localStorage.getItem('b2b_lead_status') || '{}');
+
+    const VERIFIED_BR_LEADS = [
       {
+        id: "contab_account",
         categoria: "contabilidades",
         nome: "Account Contabilidade e Consultoria",
         cidade: "São Paulo - SP",
@@ -94,6 +120,7 @@
         msg: "Olá, time da Account Contabilidade! Tudo bem?\n\nTemos uma parceria B2B2B para escritórios contábeis em São Paulo: liberamos gratuitamente para sua equipe nossos conversores de XML NF-e para Excel e extratos OFX (100% Local-First e LGPD) e pagamos 30% de comissão recorrente para cada cliente da carteira que usar nossa Régua Anti-Calote no WhatsApp.\n\nVeja a proposta oficial e simulador gratuito:\nhttps://ricardo-br-it.github.io/brasil-b2b-ecosystem/\n\nPodemos conversar 5 minutos?"
       },
       {
+        id: "contab_hopen",
         categoria: "contabilidades",
         nome: "Hopen Contabilidade (Vila Olímpia)",
         cidade: "São Paulo - SP",
@@ -103,6 +130,7 @@
         msg: "Olá, equipe da Hopen Contabilidade! Tudo bem?\n\nDesenvolvemos um ecossistema com 120 micro-sistemas para reduzir trabalho manual no fechamento mensal (XML NF-e/OFX para Domínio/Omie) e automatizar cobrança PIX de honorários.\n\nOferecemos uso gratuito para o escritório + 30% de rev-share recorrente nas indicações:\nhttps://ricardo-br-it.github.io/brasil-b2b-ecosystem/\n\nFaz sentido enviar os detalhes?"
       },
       {
+        id: "contab_primordial",
         categoria: "contabilidades",
         nome: "Primordial Contabilidade (Pinheiros)",
         cidade: "São Paulo - SP",
@@ -112,6 +140,7 @@
         msg: "Olá, time da Primordial Contabilidade!\n\nCriamos ferramentas Local-First para seus clientes enviarem XML e extrato OFX padronizados no seu padrão contábil, além de Régua Anti-Calote via WhatsApp para zerar atrasos de honorários.\n\nTeste ao vivo no navegador (sem cadastro):\nhttps://ricardo-br-it.github.io/brasil-b2b-ecosystem/"
       },
       {
+        id: "contab_essentials",
         categoria: "contabilidades",
         nome: "Essentials Contabilidade",
         cidade: "São Paulo - SP",
@@ -121,6 +150,7 @@
         msg: "Olá, equipe da Essentials Contabilidade!\n\nTemos um pacote White-Label de automação fiscal (Simulador IBS/CBS, Fator R e Conversor XML/OFX) + parceria de 30% recorrente para escritórios parceiros em SP.\n\nConfira o painel ao vivo:\nhttps://ricardo-br-it.github.io/brasil-b2b-ecosystem/"
       },
       {
+        id: "contab_rr",
         categoria: "contabilidades",
         nome: "RR Contabilidade (Barra Funda)",
         cidade: "São Paulo - SP",
@@ -130,6 +160,37 @@
         msg: "Olá, equipe da RR Contabilidade! Tudo bem?\n\nQueremos apresentar nossa suíte gratuita para escritórios contábeis (Conversor em lote XML NF-e, OFX e Split Fiscal) com programa de indicação de 30% recorrente.\n\nTeste em 3 segundos no navegador:\nhttps://ricardo-br-it.github.io/brasil-b2b-ecosystem/"
       },
       {
+        id: "contab_rsoares_rj",
+        categoria: "contabilidades",
+        nome: "Rosana Soares Assessoria Contábil",
+        cidade: "Rio de Janeiro - RJ",
+        telefone: "+5521978675000",
+        site: "https://rsoarescontabilidade.com.br",
+        nicho: "Escritório Contábil RJ",
+        msg: "Olá, equipe da Rosana Soares Contabilidade! Tudo bem?\n\nTemos uma parceria B2B2B para escritórios no Rio de Janeiro: acesso gratuito para sua equipe aos nossos conversores de XML NF-e / extrato OFX + 30% de comissão recorrente por cliente indicado na Régua Anti-Calote WhatsApp.\n\nConfira ao vivo sem cadastro:\nhttps://ricardo-br-it.github.io/brasil-b2b-ecosystem/"
+      },
+      {
+        id: "contab_ascontec_rj",
+        categoria: "contabilidades",
+        nome: "Ascontec Contábil",
+        cidade: "Rio de Janeiro - RJ",
+        telefone: "+552127560603",
+        site: "https://act.ascontec.com.br",
+        nicho: "Escritório Contábil RJ",
+        msg: "Olá, time da Ascontec Contábil!\n\nQueremos apresentar nossa plataforma White-Label de ferramentas contábeis Local-First (XML NF-e para Excel, Simulador IBS/CBS e Régua de Cobrança PIX) com 30% de repasse recorrente.\n\nTeste em 3 segundos no navegador:\nhttps://ricardo-br-it.github.io/brasil-b2b-ecosystem/"
+      },
+      {
+        id: "contab_contabilize_pr",
+        categoria: "contabilidades",
+        nome: "Contabilize Curitiba",
+        cidade: "Curitiba - PR",
+        telefone: "+5541992648726",
+        site: "https://contabilize.com",
+        nicho: "Escritório Contábil PR",
+        msg: "Olá, equipe da Contabilize!\n\nAutomatize o recebimento de XMLs e extratos OFX dos clientes e ofereça nossa Régua Anti-Calote Asaas/WhatsApp com 30% de comissão recorrente para o escritório.\n\nDemo gratuita:\nhttps://ricardo-br-it.github.io/brasil-b2b-ecosystem/"
+      },
+      {
+        id: "clinica_odontoclinic",
         categoria: "clinicas",
         nome: "Odontoclinic Vila Mariana",
         cidade: "São Paulo - SP",
@@ -139,6 +200,7 @@
         msg: "Olá, equipe da Odontoclinic Vila Mariana! Tudo bem?\n\nAtendemos clínicas odontológicas com uma automação leve no WhatsApp que reduz faltas com confirmação + sinal PIX e dispara lembrete humanizado para boletos em atraso (Art. 42 CDC) já com PIX Copia-e-Cola.\n\nVeja o simulador interativo ao vivo (100% gratuito):\nhttps://ricardo-br-it.github.io/brasil-b2b-ecosystem/"
       },
       {
+        id: "clinica_cmeo",
         categoria: "clinicas",
         nome: "Cmeo Odontologia Integrada",
         cidade: "São Paulo - SP",
@@ -148,6 +210,7 @@
         msg: "Olá, equipe da Cmeo Odontologia!\n\nCriamos o OrçaZap + Régua Anti-Calote WhatsApp para clínicas: orçamentos em PDF timbrado com PIX em 3 segundos e recuperação automática de parcelas vencidas.\n\nConfira a demo gratuita:\nhttps://ricardo-br-it.github.io/brasil-b2b-ecosystem/"
       },
       {
+        id: "clinica_joanaozi",
         categoria: "clinicas",
         nome: "Dra. Joana Ozi Odontologia",
         cidade: "São Paulo - SP",
@@ -157,6 +220,7 @@
         msg: "Olá, equipe da Dra. Joana Ozi Odontologia!\n\nTemos uma ferramenta para envio de orçamentos odontológicos em PDF timbrado no WhatsApp com QR Code PIX na hora e lembretes anti-falta.\n\nSimulador ao vivo sem instalação:\nhttps://ricardo-br-it.github.io/brasil-b2b-ecosystem/"
       },
       {
+        id: "clinica_dentate",
         categoria: "clinicas",
         nome: "Dentate Odontologia Digital",
         cidade: "São Paulo - SP",
@@ -166,6 +230,7 @@
         msg: "Olá, equipe da Dentate Odontologia Digital!\n\nAutomatize cobranças via Asaas/WhatsApp e gere propostas em PDF com PIX em 1 clique sem perder horas no computador.\n\nTeste agora no navegador:\nhttps://ricardo-br-it.github.io/brasil-b2b-ecosystem/"
       },
       {
+        id: "clinica_bonassi",
         categoria: "clinicas",
         nome: "Bonassi Odontologia Integrada",
         cidade: "São Paulo - SP",
@@ -175,6 +240,7 @@
         msg: "Olá, equipe da Bonassi Odontologia! Tudo bem?\n\nReduza faltas de avaliação e inadimplência de tratamentos parcelados usando nossa Régua Anti-Calote WhatsApp com PIX Copia-e-Cola automático.\n\nConheça ao vivo:\nhttps://ricardo-br-it.github.io/brasil-b2b-ecosystem/"
       },
       {
+        id: "clinica_llpucci",
         categoria: "clinicas",
         nome: "LL Pucci Clínica Odontológica",
         cidade: "São Paulo - SP",
@@ -184,6 +250,7 @@
         msg: "Olá, equipe da LL Pucci Clínica!\n\nSimplifique agendamentos com sinal PIX e cobrança humanizada no WhatsApp sem depender de sistemas caros.\n\nTeste gratuito:\nhttps://ricardo-br-it.github.io/brasil-b2b-ecosystem/"
       },
       {
+        id: "oficina_wilmec",
         categoria: "oficinas",
         nome: "Wilmec Câmbio & Mecânica Geral",
         cidade: "São Paulo - SP",
@@ -193,6 +260,7 @@
         msg: "Olá, time da Wilmec! Tudo bem?\n\nCriamos o OrçaZap + VistoriaZap para oficinas mecânicas: envie orçamentos e checklists de vistoria em PDF timbrado direto no WhatsApp do cliente já com o PIX para aprovação na hora.\n\nTeste grátis no navegador em 3 segundos:\nhttps://ricardo-br-it.github.io/brasil-b2b-ecosystem/"
       },
       {
+        id: "oficina_kajota",
         categoria: "oficinas",
         nome: "Kajota Garage",
         cidade: "São Paulo - SP",
@@ -202,6 +270,7 @@
         msg: "Olá, pessoal da Kajota Garage!\n\nAgilize aprovações de serviços enviando Ordem de Serviço e Orçamento em PDF com QR Code PIX direto pelo WhatsApp, além de régua automática de cobrança.\n\nConfira a demo gratuita:\nhttps://ricardo-br-it.github.io/brasil-b2b-ecosystem/"
       },
       {
+        id: "academia_pinheiros",
         categoria: "academias",
         nome: "Academia Pinheiros",
         cidade: "São Paulo - SP",
@@ -211,6 +280,7 @@
         msg: "Olá, gestores da Academia Pinheiros!\n\nSabemos que cartões recusados e mensalidades vencidas geram evasão silenciosa. Nossa Régua Anti-Calote & Dunning envia link no WhatsApp com PIX de recuperação instantânea.\n\nSimule o ROI gratuito:\nhttps://ricardo-br-it.github.io/brasil-b2b-ecosystem/"
       },
       {
+        id: "academia_bw",
         categoria: "academias",
         nome: "BW Academia",
         cidade: "São Paulo - SP",
@@ -244,6 +314,7 @@
         const telRaw = (data.ddd_telefone_1 || data.ddd_telefone_2 || '').replace(/\D/g, '');
         const telefone = telRaw ? (telRaw.startsWith('55') ? '+' + telRaw : '+55' + telRaw) : '';
         const lead = {
+          id: 'cnpj_' + raw,
           categoria: 'importado',
           cnpj: raw,
           nome: nome,
@@ -264,7 +335,7 @@
 
     function importarTextoManual() {
       const lines = document.getElementById('manualCsvBox').value.split(/\r?\n/).map(l => l.trim()).filter(Boolean);
-      lines.forEach(line => {
+      lines.forEach((line, i) => {
         const parts = line.split(/[;,]/).map(p => p.trim());
         if (parts.length >= 2) {
           const nome = parts[0];
@@ -273,6 +344,7 @@
           const email = (parts[2] && parts[2].includes('@')) ? parts[2] : '';
           const cidade = parts[3] || 'Brasil';
           SAVED_LEADS.unshift({
+            id: 'imp_' + Date.now() + '_' + i,
             categoria: 'importado',
             nome, nicho: 'Lead Importado', cidade, telefone, email,
             msg: buildPitch(nome, '')
@@ -302,7 +374,13 @@
       render();
     }
 
-    function abrirWhatsApp(telRaw, encodedMsg) {
+    function updateStatus(leadId, newStatus) {
+      LEAD_STATUS[leadId] = newStatus;
+      localStorage.setItem('b2b_lead_status', JSON.stringify(LEAD_STATUS));
+      render();
+    }
+
+    function abrirWhatsApp(leadId, telRaw, encodedMsg, isFollowUp = false) {
       let tel = (telRaw || '').replace(/\D/g, '');
       if (!tel) {
         const promptTel = prompt('Informe o WhatsApp com DDD (ex: 11999998888):');
@@ -310,28 +388,61 @@
         tel = promptTel.replace(/\D/g, '');
         if (!tel.startsWith('55')) tel = '55' + tel;
       }
-      window.open(`https://web.whatsapp.com/send?phone=${tel}&text=${encodedMsg}`, '_blank');
+      if (!LEAD_STATUS[leadId] || LEAD_STATUS[leadId] === 'novo') {
+        LEAD_STATUS[leadId] = 'enviado';
+        localStorage.setItem('b2b_lead_status', JSON.stringify(LEAD_STATUS));
+        render();
+      }
+      const msgToSend = isFollowUp
+        ? encodeURIComponent('Olá novamente! Só passando para saber se conseguiram dar uma olhada rápida no simulador ao vivo. Posso liberar 7 dias de teste gratuito com a marca de vocês se quiserem experimentar hoje.')
+        : encodedMsg;
+      window.open(`https://web.whatsapp.com/send?phone=${tel}&text=${msgToSend}`, '_blank');
+    }
+
+    function copiarMensagem(encodedMsg) {
+      navigator.clipboard.writeText(decodeURIComponent(encodedMsg));
+      alert('Mensagem copiada!');
     }
 
     function render() {
       const grid = document.getElementById('leadGrid');
-      const all = [...SAVED_LEADS, ...VERIFIED_SP_LEADS];
+      const all = [...SAVED_LEADS, ...VERIFIED_BR_LEADS];
+
+      // Atualizar KPIs do Mini-CRM
+      document.getElementById('kpiTotal').textContent = all.length;
+      document.getElementById('kpiEnviado').textContent = all.filter(l => LEAD_STATUS[l.id] === 'enviado').length;
+      document.getElementById('kpiRespondeu').textContent = all.filter(l => LEAD_STATUS[l.id] === 'respondeu').length;
+      document.getElementById('kpiFechado').textContent = all.filter(l => LEAD_STATUS[l.id] === 'fechado').length;
+
       const filtered = activeCategory === 'todos' ? all : all.filter(l => l.categoria === activeCategory || l.categoria === 'importado');
 
-      grid.innerHTML = filtered.map(l => `
-        <div class="l-card">
+      grid.innerHTML = filtered.map(l => {
+        const st = LEAD_STATUS[l.id] || 'novo';
+        const enc = encodeURIComponent(l.msg).replace(/'/g, '%27');
+        return `
+        <div class="l-card status-${st}">
           <div>
-            <span class="badge-real">✅ EMPRESA REAL VERIFICADA • ${l.nicho || 'B2B'}</span>
+            <div class="card-top">
+              <span class="badge-real">✅ REAL • ${l.nicho || 'B2B'}</span>
+              <select class="status-select" onchange="updateStatus('${l.id}', this.value)">
+                <option value="novo" ${st==='novo'?'selected':''}>⚪ Novo</option>
+                <option value="enviado" ${st==='enviado'?'selected':''}>🔵 Contatado</option>
+                <option value="respondeu" ${st==='respondeu'?'selected':''}>🟡 Respondeu</option>
+                <option value="fechado" ${st==='fechado'?'selected':''}>🟢 Fechado</option>
+              </select>
+            </div>
             <div class="l-name">${l.nome}</div>
             <div class="l-meta">📍 ${l.cidade} • 📞 ${l.telefone || 'Sem tel.'} ${l.site ? `• <a href="${l.site}" target="_blank" style="color:#38bdf8;">Site Oficial</a>` : ''}</div>
             <div class="l-msg">${l.msg}</div>
           </div>
           <div class="actions">
-            <button class="btn-zap" onclick="abrirWhatsApp('${l.telefone || ''}', '${encodeURIComponent(l.msg).replace(/'/g, '%27')}')">💬 Conversar no WhatsApp</button>
-            ${l.email ? `<a class="btn-email" href="mailto:${l.email}?subject=${encodeURIComponent('Automação B2B e Redução de Inadimplência')}&body=${encodeURIComponent(l.msg)}">✉️ Cold Email</a>` : ''}
+            <button class="btn-zap" onclick="abrirWhatsApp('${l.id}', '${l.telefone || ''}', '${enc}', false)">💬 Enviar WhatsApp</button>
+            <button class="btn-followup" onclick="abrirWhatsApp('${l.id}', '${l.telefone || ''}', '${enc}', true)" title="Enviar Follow-up D+2">🔁 D+2</button>
+            <button class="btn-copy" onclick="copiarMensagem('${enc}')" title="Copiar mensagem">📋</button>
+            ${l.email ? `<a class="btn-email" href="mailto:${l.email}?subject=${encodeURIComponent('Automação B2B e Redução de Inadimplência')}&body=${enc}">✉️ Email</a>` : ''}
           </div>
         </div>
-      `).join('');
+      `;}).join('');
     }
 
     render();
