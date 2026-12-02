@@ -144,7 +144,7 @@ class BrasilB2BHandler(http.server.SimpleHTTPRequestHandler):
 
 
 if __name__ == "__main__":
-    socketserver.TCPServer.allow_reuse_address = True
-    with socketserver.TCPServer(("0.0.0.0", PORT), BrasilB2BHandler) as httpd:
-        print(f"Brasil B2B & WhatsApp-First Server running on http://localhost:{PORT}")
+    http.server.ThreadingHTTPServer.allow_reuse_address = True
+    with http.server.ThreadingHTTPServer(("0.0.0.0", PORT), BrasilB2BHandler) as httpd:
+        print(f"Brasil B2B & WhatsApp-First Threaded Server running on http://localhost:{PORT}")
         httpd.serve_forever()
