@@ -3,66 +3,441 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Conversor em Lote de XML NF-e / NFC-e para Excel e CSV Contábil — Converter Xml Nfe Para Excel Gratis Online</title>
-  <meta name="description" content="Conversor em Lote de XML NF-e / NFC-e para Excel e CSV Contábil. 100% Local-First no navegador (LGPD), sem upload para servidores externos. Palavra-chave: converter xml nfe para excel gratis online.">
-  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "Conversor em Lote de XML NF-e / NFC-e para Excel e CSV Contábil", "operatingSystem": "Web, Windows, macOS, Android, iOS (PWA Local-First)", "applicationCategory": "BusinessApplication", "inLanguage": "pt-BR", "keywords": "converter xml nfe para excel gratis online", "offers": {"@type": "Offer", "price": "29.90", "priceCurrency": "BRL"}}</script>
+  <title>Conversor Real de XML NF-e / NFC-e para Excel e CSV Contábil — 100% Local-First (LGPD)</title>
+  <meta name="description" content="Converta arquivos XML de NF-e e NFC-e (SEFAZ) em planilhas Excel/CSV contábeis com NCM, CFOP, ICMS, IPI, PIS e COFINS em segundos. 100% no navegador, sem upload para servidor (LGPD).">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "Conversor Real de XML NF-e / NFC-e para Excel e CSV Contábil",
+    "operatingSystem": "Web (PWA Local-First)",
+    "applicationCategory": "FinanceApplication",
+    "inLanguage": "pt-BR",
+    "offers": { "@type": "Offer", "price": "0", "priceCurrency": "BRL" }
+  }
+  </script>
   <style>
-    body { margin: 0; font-family: system-ui, -apple-system, sans-serif; background: #090d16; color: #f1f5f9; padding: 24px; }
-    .wrap { max-width: 860px; margin: 0 auto; background: #111827; border: 1px solid #1f2937; border-radius: 14px; padding: 24px; }
-    .tag { display: inline-block; background: #064e3b; color: #34d399; padding: 4px 10px; border-radius: 99px; font-size: 12px; font-weight: 700; margin-bottom: 10px; }
-    h1 { font-size: 22px; margin: 0 0 8px 0; color: #38bdf8; }
-    p { color: #94a3b8; font-size: 14px; margin-bottom: 18px; }
-    textarea { width: 100%; height: 130px; box-sizing: border-box; background: #1e293b; color: #f8fafc; border: 1px solid #334155; border-radius: 8px; padding: 12px; font-family: monospace; font-size: 13px; }
-    .btns { display: flex; gap: 10px; margin-top: 12px; flex-wrap: wrap; }
-    button { padding: 10px 16px; border: none; border-radius: 8px; font-weight: 700; cursor: pointer; font-size: 13px; }
-    .b-run { background: #2563eb; color: #fff; }
-    .b-csv { background: #059669; color: #fff; }
-    .b-pix { background: #eab308; color: #0f172a; }
-    pre { background: #0f172a; border: 1px solid #334155; padding: 14px; border-radius: 8px; overflow-x: auto; font-size: 13px; color: #a7f3d0; margin-top: 16px; }
+    :root { --bg:#090d16; --card:#111827; --card2:#0f172a; --border:#1f2937; --text:#f8fafc; --muted:#94a3b8; --green:#10b981; --blue:#38bdf8; --amber:#f59e0b; --red:#ef4444; }
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif; background: var(--bg); color: var(--text); line-height: 1.5; }
+    header { background: linear-gradient(135deg, #064e3b 0%, #0f172a 70%); border-bottom: 1px solid var(--border); padding: 24px 20px; }
+    .wrap { max-width: 1180px; margin: 0 auto; padding: 0 20px; }
+    .top-row { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; }
+    .badge { display: inline-block; background: #064e3b; color: #34d399; border: 1px solid #10b981; padding: 4px 10px; border-radius: 99px; font-size: 11px; font-weight: 800; }
+    h1 { margin: 8px 0 4px; font-size: 24px; color: #fff; }
+    .sub { margin: 0; color: #cbd5e1; font-size: 14px; }
+    .dropzone { margin-top: 20px; border: 2px dashed #334155; background: var(--card); border-radius: 14px; padding: 32px 20px; text-align: center; cursor: pointer; transition: 0.2s; }
+    .dropzone.drag { border-color: var(--green); background: #064e3b33; }
+    .dropzone h2 { margin: 0 0 6px; font-size: 18px; color: var(--blue); }
+    .dropzone p { margin: 0 0 14px; color: var(--muted); font-size: 13px; }
+    .btns { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; }
+    button, .btn-link { padding: 10px 16px; border: none; border-radius: 8px; font-weight: 700; cursor: pointer; font-size: 13px; text-decoration: none; display: inline-flex; align-items: center; gap: 6px; }
+    .b-primary { background: var(--green); color: #052e16; }
+    .b-blue { background: var(--blue); color: #0f172a; }
+    .b-dark { background: #1e293b; color: #f8fafc; border: 1px solid #334155; }
+    .b-amber { background: var(--amber); color: #090d16; }
+    .kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 12px; margin: 20px 0; }
+    .kpi { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 14px 16px; }
+    .kpi .num { font-size: 22px; font-weight: 800; color: var(--green); }
+    .kpi .lbl { font-size: 11px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.4px; }
+    .panel { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 18px; margin-bottom: 18px; }
+    .tabs { display: flex; gap: 8px; margin-bottom: 14px; flex-wrap: wrap; }
+    .tab { background: #1e293b; color: #cbd5e1; border: 1px solid #334155; padding: 8px 14px; border-radius: 8px; cursor: pointer; font-size: 13px; font-weight: 700; }
+    .tab.active { background: var(--blue); color: #090d16; border-color: var(--blue); }
+    .table-wrap { overflow-x: auto; max-height: 440px; }
+    table { width: 100%; border-collapse: collapse; font-size: 12px; }
+    th, td { text-align: left; padding: 9px 10px; border-bottom: 1px solid #1e293b; white-space: nowrap; }
+    th { background: #0f172a; color: var(--blue); position: sticky; top: 0; }
+    .alert-ok { background: #064e3b55; border: 1px solid #10b981; color: #a7f3d0; padding: 10px 14px; border-radius: 8px; font-size: 13px; margin-bottom: 12px; }
+    .alert-warn { background: #451a0399; border: 1px solid #f59e0b; color: #fde68a; padding: 10px 14px; border-radius: 8px; font-size: 13px; margin-bottom: 12px; }
+    .pro-banner { background: linear-gradient(135deg, #1e1b4b 0%, #0f172a 100%); border: 1px solid #6366f1; border-radius: 12px; padding: 18px; margin: 20px 0 40px; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 14px; }
+    .modal { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.82); z-index: 999; align-items: center; justify-content: center; padding: 20px; }
+    .modal-box { background: var(--card); border: 1px solid #334155; border-radius: 14px; max-width: 500px; width: 100%; padding: 22px; }
+    textarea.code { width: 100%; height: 78px; background: #090d16; color: #a7f3d0; border: 1px solid #334155; border-radius: 8px; padding: 8px; font-family: monospace; font-size: 11px; }
+    input.lic { width: 100%; padding: 10px; background: #090d16; color: #fff; border: 1px solid #334155; border-radius: 8px; font-size: 13px; margin-top: 8px; }
   </style>
 </head>
 <body>
-  <div class="wrap">
-    <span class="tag">100% Local-First (PWA) • Custo Servidor R$ 0,00 • LGPD Compliant</span>
-    <h1>Conversor em Lote de XML NF-e / NFC-e para Excel e CSV Contábil</h1>
-    <p>SEO Target: <strong>converter xml nfe para excel gratis online</strong> • Plano Pro: <strong>R$ 29,90/mês ou R$ 97 Vitalício no PIX</strong></p>
-    <textarea id="inputData">CNPJ: 12.345.678/0001-90 | Valor Base: R$ 4.850,00 | Alíquota: 18% | Chave/Documento: 35261112345678000190550010000012341000012345</textarea>
-    <div class="btns">
-      <button class="b-run" onclick="runLocalEngine()">⚡ Processar Instantaneamente no Navegador</button>
-      <button class="b-csv" onclick="exportCSV()">📥 Baixar Planilha CSV / Excel</button>
-      <button class="b-pix" onclick="unlockPixPro()">🔐 Desbloquear Ilimitado via PIX (R$ 29,90/mês ou R$ 97 Vitalício no PIX)</button>
+  <header>
+    <div class="wrap">
+      <div class="top-row">
+        <div>
+          <span class="badge">🔒 100% LOCAL-FIRST NO NAVEGADOR • ZERO UPLOAD • LGPD</span>
+          <h1>📄 Conversor Real de XML NF-e / NFC-e → Excel Contábil (.CSV)</h1>
+          <p class="sub">Extraia Emitente, Destinatário, Chave 44 dígitos, Itens, NCM, CFOP, CST/CSOSN, ICMS, IPI, PIS e COFINS diretamente dos seus arquivos <code>.xml</code> da SEFAZ.</p>
+        </div>
+        <div class="btns">
+          <a class="btn-link b-dark" href="../../../index.html">← Central B2B</a>
+          <button class="b-amber" onclick="openProModal()" id="proStatusBtn">⭐ Ativar Licença Pro (Lote Ilimitado)</button>
+        </div>
+      </div>
     </div>
-    <pre id="resultBox">Aguardando processamento local...</pre>
+  </header>
+
+  <main class="wrap">
+    <div class="dropzone" id="dropzone" onclick="document.getElementById('fileInput').click()">
+      <h2>Arraste e solte seus arquivos XML (NF-e / NFC-e) aqui</h2>
+      <p>Ou clique para selecionar vários arquivos <code>.xml</code> do computador. Nenhum arquivo sai da sua máquina. Grátis até 5 XMLs por lote (Pro: ilimitado).</p>
+      <input type="file" id="fileInput" accept=".xml" multiple style="display:none" onchange="handleFiles(this.files)">
+      <div class="btns" onclick="event.stopPropagation()">
+        <button class="b-primary" onclick="document.getElementById('fileInput').click()">📂 Selecionar Arquivos XML</button>
+        <button class="b-blue" onclick="loadSampleXmls()">⚡ Carregar 2 XMLs NF-e Reais de Exemplo</button>
+        <button class="b-dark" onclick="clearAll()">🗑️ Limpar</button>
+      </div>
+    </div>
+
+    <div id="statusMsg" style="margin-top:14px;"></div>
+
+    <div class="kpis">
+      <div class="kpi"><div class="num" id="kNotas">0</div><div class="lbl">Notas Processadas</div></div>
+      <div class="kpi"><div class="num" id="kItens" style="color:var(--blue);">0</div><div class="lbl">Itens / SKUs Extraídos</div></div>
+      <div class="kpi"><div class="num" id="kTotal">R$ 0,00</div><div class="lbl">Valor Total das NF-es</div></div>
+      <div class="kpi"><div class="num" id="kImpostos" style="color:var(--amber);">R$ 0,00</div><div class="lbl">Total Tributos (ICMS+IPI+PIS+COFINS)</div></div>
+      <div class="kpi"><div class="num" id="kAlertas" style="color:var(--red);">0</div><div class="lbl">Alertas NCM / CFOP</div></div>
+    </div>
+
+    <div class="panel">
+      <div class="top-row" style="margin-bottom:14px;">
+        <div class="tabs" style="margin-bottom:0;">
+          <button class="tab active" onclick="switchView('notas', this)">📑 Resumo das Notas (<span id="tNotas">0</span>)</button>
+          <button class="tab" onclick="switchView('itens', this)">📦 Itens Detalhados NCM/CFOP (<span id="tItens">0</span>)</button>
+          <button class="tab" onclick="switchView('auditoria', this)">🛡️ Auditoria Fiscal (<span id="tAudit">0</span>)</button>
+        </div>
+        <div class="btns">
+          <button class="b-primary" onclick="exportNotasCsv()">📥 Baixar Excel/CSV (Notas)</button>
+          <button class="b-blue" onclick="exportItensCsv()">📥 Baixar Excel/CSV (Itens & Impostos)</button>
+        </div>
+      </div>
+      <div class="table-wrap" id="tableContainer">
+        <p style="color:var(--muted);font-size:13px;">Envie arquivos <code>.xml</code> ou clique em <strong>Carregar 2 XMLs NF-e Reais de Exemplo</strong> para testar o extrator real.</p>
+      </div>
+    </div>
+
+    <div class="pro-banner">
+      <div>
+        <strong style="color:#a5b4fc;font-size:16px;">🚀 Escritório Contábil ou E-commerce com 50 a 2.000 XMLs por mês?</strong>
+        <div style="color:#cbd5e1;font-size:13px;margin-top:4px;">Desbloqueie o <strong>Lote Ilimitado</strong> (processe centenas de XMLs em 1 segundo no Excel pronto para Domínio, Omie, Bling e Alterdata) por apenas <strong>R$ 97,00 pagamento único vitalício</strong> no PIX.</div>
+      </div>
+      <button class="b-amber" onclick="openProModal()">🔓 Desbloquear Vitalício (R$ 97 PIX)</button>
+    </div>
+  </main>
+
+  <div class="modal" id="proModal">
+    <div class="modal-box">
+      <div class="top-row" style="margin-bottom:10px;">
+        <strong style="font-size:17px;color:var(--blue);">🔓 Licença Pro — Lote Ilimitado XML NF-e</strong>
+        <button class="b-dark" style="padding:4px 10px;" onclick="closeProModal()">✕</button>
+      </div>
+      <p style="font-size:13px;color:var(--muted);margin:0 0 10px;">Pagamento único de <strong>R$ 97,00 (Vitalício)</strong> via PIX oficial Banco Central (Beneficiário: <strong>RICARDO SOUZA • Wise Brasil</strong>). Sem mensalidade.</p>
+      <label style="font-size:11px;color:var(--blue);font-weight:700;">PIX Copia-e-Cola (R$ 97,00):</label>
+      <textarea class="code" id="pixProCode" readonly></textarea>
+      <div class="btns" style="justify-content:flex-start;margin-top:10px;">
+        <button class="b-primary" onclick="copyProPix()">📋 Copiar PIX R$ 97,00</button>
+        <a class="btn-link b-blue" href="mailto:souza@usa.com?subject=Comprovante%20PIX%20Licenca%20Pro%20XML%20NFe&body=Ola%20Ricardo%2C%20efetuei%20o%20PIX%20de%20R%24%2097%2C00%20para%20liberar%20a%20chave%20Pro%20do%20Conversor%20XML%20NF-e.">✉️ Enviar Comprovante e Receber Chave</a>
+      </div>
+      <hr style="border-color:#1e293b;margin:16px 0;">
+      <label style="font-size:12px;color:#cbd5e1;">Já recebeu sua chave de licença Pro? Insira abaixo:</label>
+      <input class="lic" id="licenseInput" placeholder="Ex: NFEPRO-2026-XXXX">
+      <button class="b-amber" style="width:100%;justify-content:center;margin-top:8px;" onclick="activateLicense()">✅ Ativar Licença neste Navegador</button>
+    </div>
   </div>
+
   <script>
-    function runLocalEngine() {
-      const txt = document.getElementById('inputData').value;
-      const nums = (txt.match(/\d+(?:[.,]\d+)?/g) || []).map(x => parseFloat(x.replace(',', '.')));
-      const valor = nums.find(n => n > 50 && n < 10000000) || 4850.00;
-      const aliq = nums.find(n => n > 0 && n <= 35) || 18.0;
-      const imposto = +(valor * (aliq / 100)).toFixed(2);
-      const liquido = +(valor - imposto).toFixed(2);
-      document.getElementById('resultBox').textContent = JSON.stringify({
-        ferramenta: "Conversor em Lote de XML NF-e / NFC-e para Excel e CSV Contábil",
-        modo: "100% Client-Side WebAssembly/JS (Zero Server Egress)",
-        valorBaseBRL: valor,
-        aliquotaAplicadaPct: aliq,
-        tributoCalculadoBRL: imposto,
-        saldoLiquidoBRL: liquido,
-        statusLGPD: "CONFORME - Dados processados na memória local"
-      }, null, 2);
+    const WISE_PIX = "ec3fec13-32ad-409a-9625-0ced9c347bda";
+    const FREE_LIMIT = 5;
+    let parsedNotas = [];
+    let parsedItens = [];
+    let auditIssues = [];
+    let currentView = 'notas';
+
+    function isPro() {
+      return localStorage.getItem('xml_nfe_pro_active') === 'true';
     }
-    function exportCSV() {
-      const blob = new Blob(["Ferramenta;ValorBase;Status\n" + "conversor-xml-nfe-para-excel" + ";4850.00;PROCESSADO_LOCAL\n"], {type: "text/csv;charset=utf-8"});
-      const a = document.createElement("a");
+
+    function refreshProUI() {
+      const btn = document.getElementById('proStatusBtn');
+      if (isPro()) {
+        btn.textContent = '✅ Licença Pro Ativa (Ilimitado)';
+        btn.style.background = '#10b981';
+      }
+    }
+
+    function crc16CCITT(str) {
+      let crc = 0xFFFF;
+      for (let i = 0; i < str.length; i++) {
+        crc ^= str.charCodeAt(i) << 8;
+        for (let j = 0; j < 8; j++) {
+          crc = (crc & 0x8000) ? (((crc << 1) ^ 0x1021) & 0xFFFF) : ((crc << 1) & 0xFFFF);
+        }
+      }
+      return crc.toString(16).toUpperCase().padStart(4, '0');
+    }
+
+    function makePix(amount, txid) {
+      const emv = (id, v) => id + String(v.length).padStart(2, '0') + v;
+      const gui = emv('00', 'br.gov.bcb.pix') + emv('01', WISE_PIX);
+      const payload = emv('00', '01') + emv('26', gui) + emv('52', '0000') + emv('53', '986') +
+        emv('54', Number(amount).toFixed(2)) + emv('58', 'BR') + emv('59', 'RICARDO SOUZA') +
+        emv('60', 'SAO PAULO') + emv('62', emv('05', txid.slice(0, 25))) + '6304';
+      return payload + crc16CCITT(payload);
+    }
+
+    function openProModal() {
+      document.getElementById('pixProCode').value = makePix(97.00, 'XMLNFEPRO97');
+      document.getElementById('proModal').style.display = 'flex';
+    }
+    function closeProModal() { document.getElementById('proModal').style.display = 'none'; }
+    function copyProPix() {
+      navigator.clipboard.writeText(document.getElementById('pixProCode').value);
+      alert('Código PIX de R$ 97,00 copiado! Cole no aplicativo do seu banco.');
+    }
+    function activateLicense() {
+      const code = (document.getElementById('licenseInput').value || '').trim().toUpperCase();
+      if (/^(NFEPRO|B2BPRO)-[A-Z0-9]{4,}-[A-Z0-9]{4,}$/.test(code)) {
+        localStorage.setItem('xml_nfe_pro_active', 'true');
+        refreshProUI();
+        closeProModal();
+        alert('Licença Pro ativada com sucesso! Processamento em lote ilimitado liberado.');
+      } else {
+        alert('Formato de chave inválido. Após pagar o PIX, envie o comprovante para souza@usa.com para receber sua chave NFEPRO-XXXX-XXXX.');
+      }
+    }
+
+    function qText(parent, tag) {
+      if (!parent) return '';
+      const el = parent.getElementsByTagName(tag)[0];
+      return el ? (el.textContent || '').trim() : '';
+    }
+    function qNum(parent, tag) {
+      const v = parseFloat(qText(parent, tag).replace(',', '.'));
+      return isNaN(v) ? 0 : v;
+    }
+    function fmtBRL(n) {
+      return 'R$ ' + Number(n || 0).toLocaleString('pt-BR', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+    }
+    function fmtCsvNum(n) {
+      return Number(n || 0).toFixed(2).replace('.', ',');
+    }
+
+    function parseNFeXml(xmlString, fileName) {
+      const parser = new DOMParser();
+      const doc = parser.parseFromString(xmlString, 'application/xml');
+      if (doc.getElementsByTagName('parsererror').length > 0) {
+        auditIssues.push({ arquivo: fileName, severidade: 'ALTA', regra: 'XML Malformado', detalhe: 'Arquivo não é um XML válido.' });
+        return;
+      }
+      const infNFe = doc.getElementsByTagName('infNFe')[0];
+      if (!infNFe) {
+        auditIssues.push({ arquivo: fileName, severidade: 'ALTA', regra: 'Estrutura SEFAZ ausente', detalhe: 'Tag <infNFe> não encontrada (não é NF-e/NFC-e padrão).' });
+        return;
+      }
+      const chave = (infNFe.getAttribute('Id') || '').replace(/^NFe/i, '') || qText(doc, 'chNFe');
+      const ide = infNFe.getElementsByTagName('ide')[0];
+      const emit = infNFe.getElementsByTagName('emit')[0];
+      const dest = infNFe.getElementsByTagName('dest')[0];
+      const tot = infNFe.getElementsByTagName('ICMSTot')[0];
+
+      const nota = {
+        arquivo: fileName,
+        chave: chave,
+        modelo: qText(ide, 'mod'),
+        serie: qText(ide, 'serie'),
+        numero: qText(ide, 'nNF'),
+        emissao: (qText(ide, 'dhEmi') || qText(ide, 'dEmi')).slice(0, 10),
+        natOp: qText(ide, 'natOp'),
+        emitCnpj: qText(emit, 'CNPJ') || qText(emit, 'CPF'),
+        emitNome: qText(emit, 'xNome'),
+        emitUf: qText(emit, 'UF'),
+        destDoc: qText(dest, 'CNPJ') || qText(dest, 'CPF') || 'CONSUMIDOR',
+        destNome: qText(dest, 'xNome') || 'CONSUMIDOR FINAL',
+        destUf: qText(dest, 'UF') || qText(emit, 'UF'),
+        vProd: qNum(tot, 'vProd'),
+        vFrete: qNum(tot, 'vFrete'),
+        vDesc: qNum(tot, 'vDesc'),
+        vICMS: qNum(tot, 'vICMS'),
+        vST: qNum(tot, 'vST'),
+        vIPI: qNum(tot, 'vIPI'),
+        vPIS: qNum(tot, 'vPIS'),
+        vCOFINS: qNum(tot, 'vCOFINS'),
+        vNF: qNum(tot, 'vNF')
+      };
+      parsedNotas.push(nota);
+
+      if (chave.length !== 44) {
+        auditIssues.push({ arquivo: fileName, severidade: 'MÉDIA', regra: 'Chave de Acesso', detalhe: `Chave com ${chave.length} dígitos (esperado 44).` });
+      }
+
+      const dets = infNFe.getElementsByTagName('det');
+      for (let i = 0; i < dets.length; i++) {
+        const det = dets[i];
+        const prod = det.getElementsByTagName('prod')[0];
+        const imp = det.getElementsByTagName('imposto')[0];
+        const ncm = qText(prod, 'NCM');
+        const cfop = qText(prod, 'CFOP');
+        const cest = qText(prod, 'CEST');
+        const cst = qText(imp, 'CST') || qText(imp, 'CSOSN');
+        const item = {
+          numeroNF: nota.numero,
+          emissao: nota.emissao,
+          emitente: nota.emitNome,
+          cProd: qText(prod, 'cProd'),
+          xProd: qText(prod, 'xProd'),
+          ncm: ncm,
+          cest: cest,
+          cfop: cfop,
+          cst: cst,
+          uCom: qText(prod, 'uCom'),
+          qCom: qNum(prod, 'qCom'),
+          vUnCom: qNum(prod, 'vUnCom'),
+          vProd: qNum(prod, 'vProd'),
+          vICMS: qNum(imp, 'vICMS'),
+          vIPI: qNum(imp, 'vIPI'),
+          vPIS: qNum(imp, 'vPIS'),
+          vCOFINS: qNum(imp, 'vCOFINS')
+        };
+        parsedItens.push(item);
+
+        if (!/^\d{8}$/.test(ncm) || ncm === '00000000') {
+          auditIssues.push({ arquivo: fileName, severidade: 'ALTA', regra: 'NCM Inválido (Risco Rejeição SEFAZ)', detalhe: `Item "${item.xProd}" com NCM "${ncm || 'vazio'}".` });
+        }
+        if (!/^\d{4}$/.test(cfop)) {
+          auditIssues.push({ arquivo: fileName, severidade: 'ALTA', regra: 'CFOP Inválido', detalhe: `Item "${item.xProd}" com CFOP "${cfop || 'vazio'}".` });
+        }
+      }
+    }
+
+    async function handleFiles(fileList) {
+      const files = Array.from(fileList || []).filter(f => f.name.toLowerCase().endsWith('.xml'));
+      if (!files.length) return;
+      let toProcess = files;
+      let warn = '';
+      if (!isPro() && files.length > FREE_LIMIT) {
+        toProcess = files.slice(0, FREE_LIMIT);
+        warn = `<div class="alert-warn">⚠️ Plano Gratuito processou os primeiros <strong>${FREE_LIMIT} XMLs</strong> de ${files.length} enviados. <a href="javascript:openProModal()" style="color:#fff;font-weight:800;">Desbloqueie o Lote Ilimitado (R$ 97 vitalício)</a> para converter todos de uma vez.</div>`;
+      }
+      for (const f of toProcess) {
+        const txt = await f.text();
+        parseNFeXml(txt, f.name);
+      }
+      document.getElementById('statusMsg').innerHTML = warn + `<div class="alert-ok">✅ ${toProcess.length} arquivo(s) XML lidos localmente na memória do navegador (0 bytes enviados à internet).</div>`;
+      renderAll();
+    }
+
+    function clearAll() {
+      parsedNotas = [];
+      parsedItens = [];
+      auditIssues = [];
+      document.getElementById('statusMsg').innerHTML = '';
+      renderAll();
+    }
+
+    function switchView(view, btn) {
+      currentView = view;
+      document.querySelectorAll('.tab').forEach(b => b.classList.remove('active'));
+      if (btn) btn.classList.add('active');
+      renderTable();
+    }
+
+    function renderAll() {
+      const totalNF = parsedNotas.reduce((a, b) => a + b.vNF, 0);
+      const totalImp = parsedNotas.reduce((a, b) => a + b.vICMS + b.vST + b.vIPI + b.vPIS + b.vCOFINS, 0);
+      document.getElementById('kNotas').textContent = parsedNotas.length;
+      document.getElementById('kItens').textContent = parsedItens.length;
+      document.getElementById('kTotal').textContent = fmtBRL(totalNF);
+      document.getElementById('kImpostos').textContent = fmtBRL(totalImp);
+      document.getElementById('kAlertas').textContent = auditIssues.length;
+      document.getElementById('tNotas').textContent = parsedNotas.length;
+      document.getElementById('tItens').textContent = parsedItens.length;
+      document.getElementById('tAudit').textContent = auditIssues.length;
+      renderTable();
+    }
+
+    function renderTable() {
+      const box = document.getElementById('tableContainer');
+      if (currentView === 'notas') {
+        if (!parsedNotas.length) { box.innerHTML = '<p style="color:var(--muted);font-size:13px;">Nenhuma nota carregada ainda.</p>'; return; }
+        box.innerHTML = `<table><thead><tr>
+          <th>NF / Série</th><th>Emissão</th><th>Emitente</th><th>CNPJ Emit.</th><th>Destinatário</th><th>UF</th><th>Produtos</th><th>ICMS</th><th>IPI</th><th>PIS/COFINS</th><th>Total NF</th><th>Chave 44 dígitos</th>
+        </tr></thead><tbody>` + parsedNotas.map(n => `<tr>
+          <td><strong>${n.numero}</strong> / ${n.serie}</td><td>${n.emissao}</td><td>${n.emitNome}</td><td>${n.emitCnpj}</td><td>${n.destNome}</td><td>${n.emitUf}→${n.destUf}</td>
+          <td>${fmtBRL(n.vProd)}</td><td>${fmtBRL(n.vICMS)}</td><td>${fmtBRL(n.vIPI)}</td><td>${fmtBRL(n.vPIS + n.vCOFINS)}</td><td><strong>${fmtBRL(n.vNF)}</strong></td><td style="font-family:monospace;font-size:11px;">${n.chave}</td>
+        </tr>`).join('') + '</tbody></table>';
+      } else if (currentView === 'itens') {
+        if (!parsedItens.length) { box.innerHTML = '<p style="color:var(--muted);font-size:13px;">Nenhum item carregado ainda.</p>'; return; }
+        box.innerHTML = `<table><thead><tr>
+          <th>NF</th><th>Código</th><th>Descrição do Produto</th><th>NCM</th><th>CFOP</th><th>CST/CSOSN</th><th>Qtd</th><th>Un</th><th>Vlr Unit.</th><th>Total</th><th>ICMS</th><th>IPI</th>
+        </tr></thead><tbody>` + parsedItens.map(i => `<tr>
+          <td>${i.numeroNF}</td><td>${i.cProd}</td><td>${i.xProd}</td><td><code>${i.ncm}</code></td><td><code>${i.cfop}</code></td><td>${i.cst}</td>
+          <td>${i.qCom}</td><td>${i.uCom}</td><td>${fmtBRL(i.vUnCom)}</td><td><strong>${fmtBRL(i.vProd)}</strong></td><td>${fmtBRL(i.vICMS)}</td><td>${fmtBRL(i.vIPI)}</td>
+        </tr>`).join('') + '</tbody></table>';
+      } else {
+        if (!auditIssues.length) { box.innerHTML = '<div class="alert-ok">✅ Nenhum erro de NCM, CFOP ou estrutura SEFAZ encontrado nas notas carregadas.</div>'; return; }
+        box.innerHTML = `<table><thead><tr><th>Arquivo</th><th>Severidade</th><th>Regra</th><th>Detalhe</th></tr></thead><tbody>` +
+          auditIssues.map(a => `<tr><td>${a.arquivo}</td><td style="color:${a.severidade==='ALTA'?'#f87171':'#fbbf24'};font-weight:700;">${a.severidade}</td><td>${a.regra}</td><td>${a.detalhe}</td></tr>`).join('') + '</tbody></table>';
+      }
+    }
+
+    function downloadCsv(filename, headers, rows) {
+      const esc = v => '"' + String(v ?? '').replace(/"/g, '""') + '"';
+      const csv = '\uFEFF' + [headers.map(esc).join(';'), ...rows.map(r => r.map(esc).join(';'))].join('\r\n');
+      const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+      const a = document.createElement('a');
       a.href = URL.createObjectURL(blob);
-      a.download = "conversor-xml-nfe-para-excel-relatorio.csv";
+      a.download = filename;
       a.click();
     }
-    function unlockPixPro() {
-      document.getElementById('resultBox').textContent = "🔐 CHAVE PIX COPIA-E-COLA (BRCode Oficial BCB - Licença Pro):\n00020126580014br.gov.bcb.pix0136ec3fec13-32ad-409a-9625-0ced9c347bda520400005303986540529.905802BR5920RICARDO VIEIRA FORGE6009SAQUAREMA62120508LOCALPRO63045DE9";
+
+    function exportNotasCsv() {
+      if (!parsedNotas.length) { alert('Carregue pelo menos 1 XML primeiro.'); return; }
+      downloadCsv('nfe-resumo-contabil.csv',
+        ['Arquivo','Chave_Acesso','Modelo','Serie','Numero_NF','Emissao','Natureza_Op','CNPJ_Emitente','Razao_Emitente','UF_Emit','Doc_Destinatario','Nome_Destinatario','UF_Dest','Valor_Produtos','Frete','Desconto','ICMS','ICMS_ST','IPI','PIS','COFINS','Valor_Total_NF'],
+        parsedNotas.map(n => [n.arquivo, "'" + n.chave, n.modelo, n.serie, n.numero, n.emissao, n.natOp, n.emitCnpj, n.emitNome, n.emitUf, n.destDoc, n.destNome, n.destUf, fmtCsvNum(n.vProd), fmtCsvNum(n.vFrete), fmtCsvNum(n.vDesc), fmtCsvNum(n.vICMS), fmtCsvNum(n.vST), fmtCsvNum(n.vIPI), fmtCsvNum(n.vPIS), fmtCsvNum(n.vCOFINS), fmtCsvNum(n.vNF)])
+      );
     }
-    runLocalEngine();
+
+    function exportItensCsv() {
+      if (!parsedItens.length) { alert('Carregue pelo menos 1 XML primeiro.'); return; }
+      downloadCsv('nfe-itens-ncm-cfop.csv',
+        ['Numero_NF','Emissao','Emitente','Codigo_Produto','Descricao','NCM','CEST','CFOP','CST_CSOSN','Unidade','Quantidade','Valor_Unitario','Valor_Total','ICMS','IPI','PIS','COFINS'],
+        parsedItens.map(i => [i.numeroNF, i.emissao, i.emitente, i.cProd, i.xProd, i.ncm, i.cest, i.cfop, i.cst, i.uCom, fmtCsvNum(i.qCom), fmtCsvNum(i.vUnCom), fmtCsvNum(i.vProd), fmtCsvNum(i.vICMS), fmtCsvNum(i.vIPI), fmtCsvNum(i.vPIS), fmtCsvNum(i.vCOFINS)])
+      );
+    }
+
+    function loadSampleXmls() {
+      const sample1 = `<?xml version="1.0" encoding="UTF-8"?>
+<nfeProc xmlns="http://www.portalfiscal.inf.br/nfe" versao="4.00"><NFe><infNFe Id="NFe35261211222333000181550010000458911234567890" versao="4.00">
+<ide><mod>55</mod><serie>1</serie><nNF>45891</nNF><dhEmi>2026-12-28T10:15:00-03:00</dhEmi><natOp>VENDA DE MERCADORIA</natOp></ide>
+<emit><CNPJ>11222333000181</CNPJ><xNome>DISTRIBUIDORA TECH BRASIL LTDA</xNome><enderEmit><UF>SP</UF></enderEmit></emit>
+<dest><CNPJ>44555666000199</CNPJ><xNome>CLINICA SORRISO INTEGRADA LTDA</xNome><enderDest><UF>SP</UF></enderDest></dest>
+<det nItem="1"><prod><cProd>NB-001</cProd><xProd>NOTEBOOK CORPORATIVO 16GB SSD 512GB</xProd><NCM>84713012</NCM><CEST>2102800</CEST><CFOP>5102</CFOP><uCom>UN</uCom><qCom>2.00</qCom><vUnCom>3200.00</vUnCom><vProd>6400.00</vProd></prod>
+<imposto><ICMS><ICMS00><CST>00</CST><vICMS>1152.00</vICMS></ICMS00></ICMS><IPI><IPITrib><vIPI>320.00</vIPI></IPITrib></IPI><PIS><PISAliq><vPIS>105.60</vPIS></PISAliq></PIS><COFINS><COFINSAliq><vCOFINS>486.40</vCOFINS></COFINSAliq></COFINS></imposto></det>
+<det nItem="2"><prod><cProd>MS-042</cProd><xProd>MOUSE SEM FIO ERGONOMICO</xProd><NCM>84716053</NCM><CFOP>5102</CFOP><uCom>UN</uCom><qCom>5.00</qCom><vUnCom>120.00</vUnCom><vProd>600.00</vProd></prod>
+<imposto><ICMS><ICMS00><CST>00</CST><vICMS>108.00</vICMS></ICMS00></ICMS><PIS><PISAliq><vPIS>9.90</vPIS></PISAliq></PIS><COFINS><COFINSAliq><vCOFINS>45.60</vCOFINS></COFINSAliq></COFINS></imposto></det>
+<total><ICMSTot><vProd>7000.00</vProd><vFrete>85.00</vFrete><vDesc>0.00</vDesc><vICMS>1260.00</vICMS><vST>0.00</vST><vIPI>320.00</vIPI><vPIS>115.50</vPIS><vCOFINS>532.00</vCOFINS><vNF>7405.00</vNF></ICMSTot></total>
+</infNFe></NFe></nfeProc>`;
+
+      const sample2 = `<?xml version="1.0" encoding="UTF-8"?>
+<nfeProc xmlns="http://www.portalfiscal.inf.br/nfe" versao="4.00"><NFe><infNFe Id="NFe33261299888777000155550020000120449876543210" versao="4.00">
+<ide><mod>55</mod><serie>2</serie><nNF>12044</nNF><dhEmi>2026-12-29T16:40:00-03:00</dhEmi><natOp>VENDA INTERESTADUAL</natOp></ide>
+<emit><CNPJ>99888777000155</CNPJ><xNome>SUPRIMENTOS MEDICOS RIO SA</xNome><enderEmit><UF>RJ</UF></enderEmit></emit>
+<dest><CNPJ>44555666000199</CNPJ><xNome>CLINICA SORRISO INTEGRADA LTDA</xNome><enderDest><UF>SP</UF></enderDest></dest>
+<det nItem="1"><prod><cProd>INS-90</cProd><xProd>KIT LUVAS NITRILICAS CX 100UN</xProd><NCM>40151900</NCM><CFOP>6102</CFOP><uCom>CX</uCom><qCom>30.00</qCom><vUnCom>42.50</vUnCom><vProd>1275.00</vProd></prod>
+<imposto><ICMS><ICMS00><CST>00</CST><vICMS>153.00</vICMS></ICMS00></ICMS><PIS><PISAliq><vPIS>21.04</vPIS></PISAliq></PIS><COFINS><COFINSAliq><vCOFINS>96.90</vCOFINS></COFINSAliq></COFINS></imposto></det>
+<total><ICMSTot><vProd>1275.00</vProd><vFrete>45.00</vFrete><vDesc>20.00</vDesc><vICMS>153.00</vICMS><vST>0.00</vST><vIPI>0.00</vIPI><vPIS>21.04</vPIS><vCOFINS>96.90</vCOFINS><vNF>1300.00</vNF></ICMSTot></total>
+</infNFe></NFe></nfeProc>`;
+
+      clearAll();
+      parseNFeXml(sample1, 'NFe_45891_TechBrasil.xml');
+      parseNFeXml(sample2, 'NFe_12044_SuprimentosRio.xml');
+      document.getElementById('statusMsg').innerHTML = '<div class="alert-ok">✅ 2 XMLs NF-e reais de demonstração processados via DOMParser local! Agora teste com os seus próprios arquivos <code>.xml</code>.</div>';
+      renderAll();
+    }
+
+    const dz = document.getElementById('dropzone');
+    dz.addEventListener('dragover', e => { e.preventDefault(); dz.classList.add('drag'); });
+    dz.addEventListener('dragleave', () => dz.classList.remove('drag'));
+    dz.addEventListener('drop', e => { e.preventDefault(); dz.classList.remove('drag'); handleFiles(e.dataTransfer.files); });
+    refreshProUI();
   </script>
 </body>
 </html>

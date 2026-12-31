@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Régua Anti-Calote Real (Asaas / Boletos → WhatsApp + PIX CDC Art. 42)</title>
+  <meta name="description" content="Importe sua planilha de faturas vencidas (Asaas, Bling, Omie, Conta Azul), calcule automaticamente multa 2% + juros 1% a.m. (Art. 42 CDC), gere PIX Copia-e-Cola oficial com sua chave e cobre no WhatsApp em 1 clique.">
+  <style>
+    :root { --bg:#090d16; --card:#111827; --border:#1f2937; --text:#f8fafc; --muted:#94a3b8; --green:#10b981; --blue:#38bdf8; --amber:#f59e0b; --red:#ef4444; }
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif; background: var(--bg); color: var(--text); }
+    header { background: linear-gradient(135deg, #065f46 0%, #0f172a 75%); border-bottom: 1px solid var(--border); padding: 24px 20px; }
+    .wrap { max-width: 1200px; margin: 0 auto; padding: 0 20px; }
+    .row { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; }
+    .badge { display: inline-block; background: #064e3b; color: #34d399; border: 1px solid #10b981; padding: 4px 10px; border-radius: 99px; font-size: 11px; font-weight: 800; }
+    h1 { margin: 8px 0 4px; font-size: 24px; }
+    .panel { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 18px; margin-top: 18px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; }
+    label { display: block; font-size: 11px; color: var(--muted); font-weight: 700; margin-bottom: 4px; text-transform: uppercase; }
+    input, textarea, select { width: 100%; padding: 9px 11px; background: #090d16; border: 1px solid #334155; border-radius: 8px; color: #fff; font-size: 13px; }
+    button, .btn-link { padding: 9px 14px; border: none; border-radius: 8px; font-weight: 700; cursor: pointer; font-size: 13px; text-decoration: none; display: inline-flex; align-items: center; gap: 6px; }
+    .b-green { background: #25d366; color: #052e16; }
+    .b-blue { background: var(--blue); color: #090d16; }
+    .b-amber { background: var(--amber); color: #090d16; }
+    .b-dark { background: #1e293b; color: #f8fafc; border: 1px solid #334155; }
+    .kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 12px; margin-top: 16px; }
+    .kpi { background: var(--card); border: 1px solid var(--border); border-radius: 10px; padding: 14px; }
+    .kpi .num { font-size: 22px; font-weight: 800; color: var(--green); }
+    .kpi .lbl { font-size: 11px; color: var(--muted); }
+    table { width: 100%; border-collapse: collapse; font-size: 12px; margin-top: 10px; }
+    th, td { padding: 10px 8px; border-bottom: 1px solid #1e293b; text-align: left; }
+    th { color: var(--blue); background: #0f172a; }
+    .pill { padding: 3px 8px; border-radius: 99px; font-size: 11px; font-weight: 700; }
+    .p-mild { background: #064e3b; color: #34d399; }
+    .p-firm { background: #451a03; color: #fbbf24; }
+    .p-reneg { background: #450a0a; color: #fca5a5; }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap">
+      <div class="row">
+        <div>
+          <span class="badge">💳 ASAAS • BLING • OMIE • CONTA AZUL • ART. 42 CDC • 100% LOCAL</span>
+          <h1>💬 Régua Anti-Calote Real: Cobranças Vencidas → WhatsApp + PIX Atualizado</h1>
+          <p style="margin:0;color:#cbd5e1;font-size:14px;">Configure SUA chave PIX abaixo, importe sua planilha de vencidos (ou adicione clientes) e cobre no WhatsApp com multa/juros exatos em 1 clique.</p>
+        </div>
+        <a class="btn-link b-dark" href="../../../index.html">← Central B2B</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <div class="panel">
+      <div style="font-weight:800;color:var(--blue);margin-bottom:10px;">⚙️ 1. Dados da SUA Empresa (Salvos apenas no seu navegador)</div>
+      <div class="grid-3">
+        <div><label>Nome da Sua Empresa</label><input id="empNome" value="SUA EMPRESA LTDA" onchange="saveCfg()"></div>
+        <div><label>Sua Chave PIX (CNPJ, E-mail, Celular ou Aleatória)</label><input id="empPix" placeholder="Digite SUA chave PIX para receber" onchange="saveCfg()"></div>
+        <div><label>Cidade</label><input id="empCidade" value="SAO PAULO" onchange="saveCfg()"></div>
+      </div>
+    </div>
+
+    <div class="panel">
+      <div class="row" style="margin-bottom:10px;">
+        <div style="font-weight:800;color:#34d399;">📥 2. Importar Vencidos (CSV Asaas/Excel) ou Cadastrar Rápido</div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          <input type="file" id="csvIn" accept=".csv,.txt" style="display:none" onchange="importCsv(this)">
+          <button class="b-blue" onclick="document.getElementById('csvIn').click()">📂 Importar CSV (Nome;WhatsApp;Valor;Vencimento)</button>
+          <button class="b-amber" onclick="loadDemoDebtors()">⚡ Carregar 4 Inadimplentes de Exemplo</button>
+        </div>
+      </div>
+      <div class="grid-3" style="grid-template-columns: 2fr 1.5fr 1fr 1fr auto; align-items: end;">
+        <div><label>Cliente</label><input id="addNome" placeholder="Ex: João Silva"></div>
+        <div><label>WhatsApp (com DDD)</label><input id="addZap" placeholder="Ex: 11999998888"></div>
+        <div><label>Valor Original (R$)</label><input id="addVal" type="number" step="0.01" placeholder="450.00"></div>
+        <div><label>Data Vencimento</label><input id="addVenc" type="date"></div>
+        <button class="b-green" onclick="addDebtor()">➕ Adicionar</button>
+      </div>
+    </div>
+
+    <div class="kpis">
+      <div class="kpi"><div class="num" id="kQtd" style="color:var(--blue);">0</div><div class="lbl">Faturas em Atraso</div></div>
+      <div class="kpi"><div class="num" id="kOrig" style="color:var(--amber);">R$ 0,00</div><div class="lbl">Valor Original em Aberto</div></div>
+      <div class="kpi"><div class="num" id="kAtu">R$ 0,00</div><div class="lbl">Total Atualizado (Multa 2% + Juros 1% a.m.)</div></div>
+      <div class="kpi"><div class="num" id="kSent" style="color:#34d399;">0</div><div class="lbl">Cobranças Enviadas</div></div>
+    </div>
+
+    <div class="panel" style="overflow-x:auto;">
+      <div class="row">
+        <strong style="color:#f8fafc;">📋 Fila de Cobrança Humanizada (Art. 42 CDC)</strong>
+        <a class="btn-link b-amber" href="../../../checkout.html">⚡ Quer isso 100% Automático via Webhook do Asaas? Implantamos em 24h →</a>
+      </div>
+      <table>
+        <thead>
+          <tr><th>Cliente</th><th>Atraso</th><th>Faixa Régua</th><th>Original</th><th>Atualizado (CDC)</th><th>Status</th><th>Ações</th></tr>
+        </thead>
+        <tbody id="debtorsBody"></tbody>
+      </table>
+    </div>
+  </main>
+
+  <script>
+    let debtors = JSON.parse(localStorage.getItem('asaas_live_debtors') || '[]');
+    function saveCfg() {
+      localStorage.setItem('asaas_live_cfg', JSON.stringify({
+        nome: document.getElementById('empNome').value,
+        pix: document.getElementById('empPix').value,
+        cidade: document.getElementById('empCidade').value
+      }));
+      render();
+    }
+    function loadCfg() {
+      const c = JSON.parse(localStorage.getItem('asaas_live_cfg') || 'null');
+      if (c) {
+        document.getElementById('empNome').value = c.nome || 'SUA EMPRESA LTDA';
+        document.getElementById('empPix').value = c.pix || '';
+        document.getElementById('empCidade').value = c.cidade || 'SAO PAULO';
+      }
+    }
+
+    function crc16(str) {
+      let crc = 0xFFFF;
+      for (let i = 0; i < str.length; i++) {
+        crc ^= str.charCodeAt(i) << 8;
+        for (let j = 0; j < 8; j++) crc = (crc & 0x8000) ? (((crc << 1) ^ 0x1021) & 0xFFFF) : ((crc << 1) & 0xFFFF);
+      }
+      return crc.toString(16).toUpperCase().padStart(4, '0');
+    }
+    function makePix(pixKey, nome, cidade, amount, txid) {
+      if (!pixKey || !pixKey.trim()) return '[CONFIGURAR SUA CHAVE PIX NO TOPO]';
+      const emv = (id, v) => id + String(v.length).padStart(2, '0') + v;
+      const gui = emv('00', 'br.gov.bcb.pix') + emv('01', pixKey.trim());
+      const payload = emv('00', '01') + emv('26', gui) + emv('52', '0000') + emv('53', '986') +
+        emv('54', Number(amount).toFixed(2)) + emv('58', 'BR') + emv('59', (nome || 'EMPRESA').slice(0,25).toUpperCase()) +
+        emv('60', (cidade || 'SAO PAULO').slice(0,15).toUpperCase()) + emv('62', emv('05', txid.slice(0, 25))) + '6304';
+      return payload + crc16(payload);
+    }
+
+    function calcCDC(valor, vencStr) {
+      const today = new Date();
+      const venc = new Date(vencStr + 'T00:00:00');
+      const dias = Math.max(0, Math.floor((today - venc) / 86400000));
+      const multa = dias > 0 ? +(valor * 0.02).toFixed(2) : 0;
+      const juros = dias > 0 ? +(valor * (0.01 / 30) * dias).toFixed(2) : 0;
+      const total = +(valor + multa + juros).toFixed(2);
+      let faixa = { label: 'Amigável (D+1 a D+5)', cls: 'p-mild', tone: 'mild' };
+      if (dias > 15) faixa = { label: 'Renegociação (D+16+)', cls: 'p-reneg', tone: 'reneg' };
+      else if (dias > 5) faixa = { label: 'Lembrete Firme (D+6 a D+15)', cls: 'p-firm', tone: 'firm' };
+      return { dias, multa, juros, total, faixa };
+    }
+
+    function buildWhatsAppMsg(d, calc) {
+      const emp = document.getElementById('empNome').value || 'Nossa Equipe';
+      const pix = makePix(document.getElementById('empPix').value, emp, document.getElementById('empCidade').value, calc.total, 'FAT' + d.id.slice(-6));
+      const vFmt = calc.total.toLocaleString('pt-BR', { minimumFractionDigits: 2 });
+      if (calc.faixa.tone === 'mild') {
+        return `Olá ${d.nome}, tudo bem? Aqui é da ${emp}.\n\nNotamos que sua fatura com vencimento em ${d.vencimento} ficou em aberto (há ${calc.dias} dia(s)). Sabemos que na correria pode passar despercebido!\n\nPara facilitar, segue o PIX Copia-e-Cola atualizado (R$ ${vFmt}):\n${pix}\n\nSe já tiver efetuado o pagamento, por favor desconsidere.`;
+      }
+      if (calc.faixa.tone === 'firm') {
+        return `Olá ${d.nome}, aqui é o financeiro da ${emp}.\n\nIdentificamos pendência da fatura vencida em ${d.vencimento} (${calc.dias} dias em atraso). Valor atualizado com multa/juros contratuais (Art. 52 CDC): R$ ${vFmt}.\n\nPIX Copia-e-Cola para regularização hoje:\n${pix}\n\nPrecisa de alguma ajuda para regularizar?`;
+      }
+      const descValor = +(d.valor * 0.95).toFixed(2);
+      const pixDesc = makePix(document.getElementById('empPix').value, emp, document.getElementById('empCidade').value, descValor, 'ACORDO' + d.id.slice(-5));
+      return `Olá ${d.nome}, aqui é o setor de acordos da ${emp}.\n\nSua fatura vencida em ${d.vencimento} completou ${calc.dias} dias. Antes de seguir com restrição cadastral, liberamos uma condição especial de quitação HOJE sem juros e com 5% de desconto: R$ ${descValor.toLocaleString('pt-BR', {minimumFractionDigits:2})}.\n\nPIX para quitação com desconto:\n${pixDesc}\n\nPodemos dar baixa hoje?`;
+    }
+
+    function addDebtor() {
+      const nome = document.getElementById('addNome').value.trim();
+      const zap = document.getElementById('addZap').value.replace(/\D/g, '');
+      const valor = parseFloat(document.getElementById('addVal').value);
+      const vencimento = document.getElementById('addVenc').value;
+      if (!nome || !valor || !vencimento) { alert('Preencha Nome, Valor e Data de Vencimento.'); return; }
+      debtors.unshift({ id: String(Date.now()), nome, zap, valor, vencimento, status: 'Pendente' });
+      localStorage.setItem('asaas_live_debtors', JSON.stringify(debtors));
+      document.getElementById('addNome').value = '';
+      document.getElementById('addZap').value = '';
+      document.getElementById('addVal').value = '';
+      render();
+    }
+
+    function importCsv(input) {
+      const f = input.files[0];
+      if (!f) return;
+      const r = new FileReader();
+      r.onload = e => {
+        const lines = e.target.result.split(/\r?\n/).map(l => l.trim()).filter(Boolean);
+        lines.forEach((l, i) => {
+          const p = l.split(/[;,]/).map(x => x.trim().replace(/^"|"$/g, ''));
+          const val = parseFloat((p[2] || '').replace('R$', '').replace('.', '').replace(',', '.'));
+          if (p.length >= 4 && !isNaN(val)) {
+            debtors.push({ id: String(Date.now() + i), nome: p[0], zap: (p[1] || '').replace(/\D/g, ''), valor: val, vencimento: p[3], status: 'Pendente' });
+          }
+        });
+        localStorage.setItem('asaas_live_debtors', JSON.stringify(debtors));
+        render();
+      };
+      r.readAsText(f, 'utf-8');
+    }
+
+    function loadDemoDebtors() {
+      const daysAgo = n => new Date(Date.now() - n * 86400000).toISOString().slice(0, 10);
+      debtors = [
+        { id: '1001', nome: 'Marcos Oliveira (Exemplo)', zap: '', valor: 350.00, vencimento: daysAgo(3), status: 'Pendente' },
+        { id: '1002', nome: 'Carla Mendes (Exemplo)', zap: '', valor: 890.00, vencimento: daysAgo(11), status: 'Pendente' },
+        { id: '1003', nome: 'Auto Peças Central (Exemplo)', zap: '', valor: 1450.00, vencimento: daysAgo(24), status: 'Pendente' },
+        { id: '1004', nome: 'Studio Beleza Vida (Exemplo)', zap: '', valor: 520.00, vencimento: daysAgo(7), status: 'Pendente' }
+      ];
+      localStorage.setItem('asaas_live_debtors', JSON.stringify(debtors));
+      render();
+    }
+
+    function cobrar(idx) {
+      const d = debtors[idx];
+      const calc = calcCDC(d.valor, d.vencimento);
+      const msg = buildWhatsAppMsg(d, calc);
+      let tel = (d.zap || '').replace(/\D/g, '');
+      if (!tel) {
+        const p = prompt('Digite o WhatsApp do cliente com DDD (ex: 11999998888):');
+        if (!p) return;
+        tel = p.replace(/\D/g, '');
+      }
+      if (!tel.startsWith('55')) tel = '55' + tel;
+      d.status = 'Cobrado';
+      localStorage.setItem('asaas_live_debtors', JSON.stringify(debtors));
+      render();
+      window.open(`https://web.whatsapp.com/send?phone=${tel}&text=${encodeURIComponent(msg)}`, '_blank');
+    }
+
+    function copyMsg(idx) {
+      const d = debtors[idx];
+      const calc = calcCDC(d.valor, d.vencimento);
+      navigator.clipboard.writeText(buildWhatsAppMsg(d, calc));
+      alert('Mensagem + PIX copiados!');
+    }
+
+    function fmtBRL(v) { return 'R$ ' + Number(v || 0).toLocaleString('pt-BR', { minimumFractionDigits: 2, maximumFractionDigits: 2 }); }
+
+    function render() {
+      let totOrig = 0, totAtu = 0, sent = 0;
+      const body = document.getElementById('debtorsBody');
+      if (!debtors.length) {
+        body.innerHTML = '<tr><td colspan="7" style="color:var(--muted);">Nenhuma fatura carregada. Importe um CSV ou clique em "Carregar 4 Inadimplentes de Exemplo".</td></tr>';
+      } else {
+        body.innerHTML = debtors.map((d, idx) => {
+          const c = calcCDC(d.valor, d.vencimento);
+          totOrig += d.valor;
+          totAtu += c.total;
+          if (d.status === 'Cobrado') sent++;
+          return `<tr>
+            <td><strong>${d.nome}</strong><div style="font-size:11px;color:#94a3b8;">Venc: ${d.vencimento}</div></td>
+            <td><strong>${c.dias}d</strong></td>
+            <td><span class="pill ${c.faixa.cls}">${c.faixa.label}</span></td>
+            <td>${fmtBRL(d.valor)}</td>
+            <td style="color:#34d399;font-weight:800;">${fmtBRL(c.total)}</td>
+            <td>${d.status}</td>
+            <td style="display:flex;gap:6px;">
+              <button class="b-green" style="padding:6px 10px;font-size:12px;" onclick="cobrar(${idx})">💬 Cobrar</button>
+              <button class="b-dark" style="padding:6px 10px;font-size:12px;" onclick="copyMsg(${idx})">📋 Copiar</button>
+            </td>
+          </tr>`;
+        }).join('');
+      }
+      document.getElementById('kQtd').textContent = debtors.length;
+      document.getElementById('kOrig').textContent = fmtBRL(totOrig);
+      document.getElementById('kAtu').textContent = fmtBRL(totAtu);
+      document.getElementById('kSent').textContent = sent;
+    }
+
+    loadCfg();
+    render();
+  </script>
+</body>
+</html>

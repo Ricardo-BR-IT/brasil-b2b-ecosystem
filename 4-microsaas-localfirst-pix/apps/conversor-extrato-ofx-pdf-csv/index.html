@@ -3,66 +3,216 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Conversor de Extrato Bancário OFX e PDF (Itaú/Bradesco/Nubank/Inter) para Excel — Converter Extrato Ofx Pdf Para Excel Conciliacao</title>
-  <meta name="description" content="Conversor de Extrato Bancário OFX e PDF (Itaú/Bradesco/Nubank/Inter) para Excel. 100% Local-First no navegador (LGPD), sem upload para servidores externos. Palavra-chave: converter extrato ofx pdf para excel conciliacao.">
-  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "Conversor de Extrato Bancário OFX e PDF (Itaú/Bradesco/Nubank/Inter) para Excel", "operatingSystem": "Web, Windows, macOS, Android, iOS (PWA Local-First)", "applicationCategory": "BusinessApplication", "inLanguage": "pt-BR", "keywords": "converter extrato ofx pdf para excel conciliacao", "offers": {"@type": "Offer", "price": "29.90", "priceCurrency": "BRL"}}</script>
+  <title>Conversor Real de Extrato Bancário OFX para Excel e CSV Contábil (Itaú, Bradesco, Nubank, Inter, Cora)</title>
+  <meta name="description" content="Converta extratos bancários .OFX e .QFX do Itaú, Bradesco, Nubank, Inter, BB, Santander, Cora e Asaas para Excel/CSV pronto para conciliação no Conta Azul, Omie, Bling e Domínio. 100% Local-First (LGPD).">
   <style>
-    body { margin: 0; font-family: system-ui, -apple-system, sans-serif; background: #090d16; color: #f1f5f9; padding: 24px; }
-    .wrap { max-width: 860px; margin: 0 auto; background: #111827; border: 1px solid #1f2937; border-radius: 14px; padding: 24px; }
-    .tag { display: inline-block; background: #064e3b; color: #34d399; padding: 4px 10px; border-radius: 99px; font-size: 12px; font-weight: 700; margin-bottom: 10px; }
-    h1 { font-size: 22px; margin: 0 0 8px 0; color: #38bdf8; }
-    p { color: #94a3b8; font-size: 14px; margin-bottom: 18px; }
-    textarea { width: 100%; height: 130px; box-sizing: border-box; background: #1e293b; color: #f8fafc; border: 1px solid #334155; border-radius: 8px; padding: 12px; font-family: monospace; font-size: 13px; }
-    .btns { display: flex; gap: 10px; margin-top: 12px; flex-wrap: wrap; }
-    button { padding: 10px 16px; border: none; border-radius: 8px; font-weight: 700; cursor: pointer; font-size: 13px; }
-    .b-run { background: #2563eb; color: #fff; }
-    .b-csv { background: #059669; color: #fff; }
-    .b-pix { background: #eab308; color: #0f172a; }
-    pre { background: #0f172a; border: 1px solid #334155; padding: 14px; border-radius: 8px; overflow-x: auto; font-size: 13px; color: #a7f3d0; margin-top: 16px; }
+    :root { --bg:#090d16; --card:#111827; --border:#1f2937; --text:#f8fafc; --muted:#94a3b8; --green:#10b981; --blue:#38bdf8; --amber:#f59e0b; --red:#ef4444; }
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif; background: var(--bg); color: var(--text); line-height: 1.5; }
+    header { background: linear-gradient(135deg, #0c4a6e 0%, #0f172a 75%); border-bottom: 1px solid var(--border); padding: 24px 20px; }
+    .wrap { max-width: 1180px; margin: 0 auto; padding: 0 20px; }
+    .top-row { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; }
+    .badge { display: inline-block; background: #0c4a6e; color: #7dd3fc; border: 1px solid #38bdf8; padding: 4px 10px; border-radius: 99px; font-size: 11px; font-weight: 800; }
+    h1 { margin: 8px 0 4px; font-size: 24px; color: #fff; }
+    .sub { margin: 0; color: #cbd5e1; font-size: 14px; }
+    .dropzone { margin-top: 20px; border: 2px dashed #334155; background: var(--card); border-radius: 14px; padding: 30px 20px; text-align: center; cursor: pointer; }
+    .dropzone.drag { border-color: var(--blue); background: #0c4a6e44; }
+    .btns { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; }
+    button, .btn-link { padding: 10px 16px; border: none; border-radius: 8px; font-weight: 700; cursor: pointer; font-size: 13px; text-decoration: none; display: inline-flex; align-items: center; gap: 6px; }
+    .b-primary { background: var(--green); color: #052e16; }
+    .b-blue { background: var(--blue); color: #0f172a; }
+    .b-dark { background: #1e293b; color: #f8fafc; border: 1px solid #334155; }
+    .kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 12px; margin: 20px 0; }
+    .kpi { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 14px 16px; }
+    .kpi .num { font-size: 22px; font-weight: 800; color: var(--green); }
+    .kpi .lbl { font-size: 11px; color: var(--muted); text-transform: uppercase; }
+    .panel { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 18px; margin-bottom: 24px; }
+    .table-wrap { overflow-x: auto; max-height: 460px; }
+    table { width: 100%; border-collapse: collapse; font-size: 12px; }
+    th, td { text-align: left; padding: 9px 10px; border-bottom: 1px solid #1e293b; white-space: nowrap; }
+    th { background: #0f172a; color: var(--blue); position: sticky; top: 0; }
+    .pos { color: #34d399; font-weight: 700; }
+    .neg { color: #f87171; font-weight: 700; }
+    .cat-pill { background: #1e293b; border: 1px solid #334155; padding: 2px 8px; border-radius: 99px; font-size: 11px; color: #cbd5e1; }
   </style>
 </head>
 <body>
-  <div class="wrap">
-    <span class="tag">100% Local-First (PWA) • Custo Servidor R$ 0,00 • LGPD Compliant</span>
-    <h1>Conversor de Extrato Bancário OFX e PDF (Itaú/Bradesco/Nubank/Inter) para Excel</h1>
-    <p>SEO Target: <strong>converter extrato ofx pdf para excel conciliacao</strong> • Plano Pro: <strong>R$ 34,90/mês ou R$ 119 Vitalício no PIX</strong></p>
-    <textarea id="inputData">CNPJ: 12.345.678/0001-90 | Valor Base: R$ 4.850,00 | Alíquota: 18% | Chave/Documento: 35261112345678000190550010000012341000012345</textarea>
-    <div class="btns">
-      <button class="b-run" onclick="runLocalEngine()">⚡ Processar Instantaneamente no Navegador</button>
-      <button class="b-csv" onclick="exportCSV()">📥 Baixar Planilha CSV / Excel</button>
-      <button class="b-pix" onclick="unlockPixPro()">🔐 Desbloquear Ilimitado via PIX (R$ 34,90/mês ou R$ 119 Vitalício no PIX)</button>
+  <header>
+    <div class="wrap">
+      <div class="top-row">
+        <div>
+          <span class="badge">🏦 ITAÚ • BRADESCO • NUBANK • INTER • BB • CORA • ASAAS • 100% LGPD</span>
+          <h1>📊 Conversor Real de Extrato Bancário OFX → Excel / Conciliação ERP</h1>
+          <p class="sub">Converta extratos <code>.ofx</code> e <code>.qfx</code> em planilhas categorizadas (PIX, Boletos, Tarifas, Impostos) direto no navegador — seus dados bancários nunca saem do computador.</p>
+        </div>
+        <a class="btn-link b-dark" href="../../../index.html">← Central B2B</a>
+      </div>
     </div>
-    <pre id="resultBox">Aguardando processamento local...</pre>
-  </div>
+  </header>
+
+  <main class="wrap">
+    <div class="dropzone" id="dz" onclick="document.getElementById('ofxFile').click()">
+      <h2 style="margin:0 0 6px;color:var(--blue);font-size:18px;">Arraste seus extratos <code>.OFX</code> ou <code>.QFX</code> aqui</h2>
+      <p style="margin:0 0 14px;color:var(--muted);font-size:13px;">Suporta OFX v1 (SGML sem tags de fechamento — padrão Itaú/Bradesco/BB) e OFX v2 (XML).</p>
+      <input type="file" id="ofxFile" accept=".ofx,.qfx,.txt" multiple style="display:none" onchange="handleOfxFiles(this.files)">
+      <div class="btns" onclick="event.stopPropagation()">
+        <button class="b-primary" onclick="document.getElementById('ofxFile').click()">📂 Selecionar Extratos OFX</button>
+        <button class="b-blue" onclick="loadSampleOfx()">⚡ Carregar Extrato OFX Real de Exemplo</button>
+        <button class="b-dark" onclick="clearTx()">🗑️ Limpar</button>
+      </div>
+    </div>
+
+    <div class="kpis">
+      <div class="kpi"><div class="num" id="kCount" style="color:var(--blue);">0</div><div class="lbl">Lançamentos Lidos</div></div>
+      <div class="kpi"><div class="num" id="kIn">R$ 0,00</div><div class="lbl">Total Entradas (+)</div></div>
+      <div class="kpi"><div class="num" id="kOut" style="color:var(--red);">R$ 0,00</div><div class="lbl">Total Saídas (-)</div></div>
+      <div class="kpi"><div class="num" id="kFees" style="color:var(--amber);">R$ 0,00</div><div class="lbl">Tarifas & Taxas Detectadas</div></div>
+      <div class="kpi"><div class="num" id="kNet">R$ 0,00</div><div class="lbl">Fluxo Líquido do Período</div></div>
+    </div>
+
+    <div class="panel">
+      <div class="top-row" style="margin-bottom:12px;">
+        <div style="font-weight:700;color:#cbd5e1;">📋 Lançamentos Conciliados & Categorizados</div>
+        <div class="btns">
+          <button class="b-primary" onclick="exportOfxCsv()">📥 Baixar Excel / CSV Contábil</button>
+          <a class="btn-link b-blue" href="../../../checkout.html">🚀 Quero Pacote Contábil Pro (R$ 49,90/mês)</a>
+        </div>
+      </div>
+      <div class="table-wrap" id="txTable">
+        <p style="color:var(--muted);font-size:13px;">Selecione um arquivo <code>.ofx</code> do seu banco ou clique em <strong>Carregar Extrato OFX Real de Exemplo</strong>.</p>
+      </div>
+    </div>
+  </main>
+
   <script>
-    function runLocalEngine() {
-      const txt = document.getElementById('inputData').value;
-      const nums = (txt.match(/\d+(?:[.,]\d+)?/g) || []).map(x => parseFloat(x.replace(',', '.')));
-      const valor = nums.find(n => n > 50 && n < 10000000) || 4850.00;
-      const aliq = nums.find(n => n > 0 && n <= 35) || 18.0;
-      const imposto = +(valor * (aliq / 100)).toFixed(2);
-      const liquido = +(valor - imposto).toFixed(2);
-      document.getElementById('resultBox').textContent = JSON.stringify({
-        ferramenta: "Conversor de Extrato Bancário OFX e PDF (Itaú/Bradesco/Nubank/Inter) para Excel",
-        modo: "100% Client-Side WebAssembly/JS (Zero Server Egress)",
-        valorBaseBRL: valor,
-        aliquotaAplicadaPct: aliq,
-        tributoCalculadoBRL: imposto,
-        saldoLiquidoBRL: liquido,
-        statusLGPD: "CONFORME - Dados processados na memória local"
-      }, null, 2);
+    let transactions = [];
+
+    function categorize(memo, amt) {
+      const m = (memo || '').toUpperCase();
+      if (/TARIFA|IOF|ANUIDADE|TAXA|MANUTENCAO|MDR|ANTECIPACAO/.test(m)) return 'Tarifas & Taxas Bancárias';
+      if (/DARF|DAS|SIMPLES|FGTS|GPS|INSS|ISS|ICMS|GNRE/.test(m)) return 'Impostos & Guias';
+      if (/PIX/.test(m)) return amt >= 0 ? 'PIX Recebido' : 'PIX Enviado';
+      if (/BOLETO|COBRANCA|TITULO|LIQUIDACAO|ASAAS|STRIPE|MERCADO PAGO/.test(m)) return amt >= 0 ? 'Recebimento Boleto/Gateway' : 'Pagamento Boleto';
+      if (/TED|DOC|TRANSF/.test(m)) return amt >= 0 ? 'Transferência Recebida' : 'Transferência Enviada';
+      if (/CARTAO|CREDITO|DEBITO|CIELO|STONE|REDE|GETNET/.test(m)) return amt >= 0 ? 'Repasse Cartão' : 'Despesa Cartão';
+      return amt >= 0 ? 'Outras Receitas' : 'Outras Despesas';
     }
-    function exportCSV() {
-      const blob = new Blob(["Ferramenta;ValorBase;Status\n" + "conversor-extrato-ofx-pdf-csv" + ";4850.00;PROCESSADO_LOCAL\n"], {type: "text/csv;charset=utf-8"});
-      const a = document.createElement("a");
+
+    function extractTag(block, tag) {
+      const re = new RegExp('<' + tag + '>([^<\\r\\n]+)', 'i');
+      const m = block.match(re);
+      return m ? m[1].trim() : '';
+    }
+
+    function parseOfxDate(raw) {
+      const d = (raw || '').replace(/\D/g, '');
+      if (d.length >= 8) return `${d.slice(6,8)}/${d.slice(4,6)}/${d.slice(0,4)}`;
+      return raw || '';
+    }
+
+    function parseOfxContent(rawText, fileName) {
+      const bankId = extractTag(rawText, 'BANKID') || 'N/I';
+      const acctId = extractTag(rawText, 'ACCTID') || 'N/I';
+      const blocks = rawText.split(/<STMTTRN>/i).slice(1);
+      for (const blk of blocks) {
+        const end = blk.search(/<\/STMTTRN>/i);
+        const body = end >= 0 ? blk.slice(0, end) : blk;
+        const amtRaw = extractTag(body, 'TRNAMT').replace(',', '.');
+        const amount = parseFloat(amtRaw);
+        if (isNaN(amount)) continue;
+        const dt = parseOfxDate(extractTag(body, 'DTPOSTED'));
+        const type = extractTag(body, 'TRNTYPE') || (amount >= 0 ? 'CREDIT' : 'DEBIT');
+        const fitid = extractTag(body, 'FITID');
+        const memo = extractTag(body, 'MEMO') || extractTag(body, 'NAME') || 'Lançamento Bancário';
+        transactions.push({
+          arquivo: fileName,
+          banco: bankId,
+          conta: acctId,
+          data: dt,
+          tipo: type,
+          valor: amount,
+          categoria: categorize(memo, amount),
+          descricao: memo,
+          fitid: fitid
+        });
+      }
+    }
+
+    async function handleOfxFiles(fileList) {
+      const files = Array.from(fileList || []);
+      for (const f of files) {
+        const buf = await f.arrayBuffer();
+        let text = new TextDecoder('utf-8').decode(buf);
+        if (text.includes('')) text = new TextDecoder('iso-8859-1').decode(buf);
+        parseOfxContent(text, f.name);
+      }
+      render();
+    }
+
+    function clearTx() { transactions = []; render(); }
+    function fmtBRL(v) { return 'R$ ' + Number(v || 0).toLocaleString('pt-BR', { minimumFractionDigits: 2, maximumFractionDigits: 2 }); }
+
+    function render() {
+      const totalIn = transactions.filter(t => t.valor > 0).reduce((a, b) => a + b.valor, 0);
+      const totalOut = transactions.filter(t => t.valor < 0).reduce((a, b) => a + Math.abs(b.valor), 0);
+      const totalFees = transactions.filter(t => t.categoria === 'Tarifas & Taxas Bancárias').reduce((a, b) => a + Math.abs(b.valor), 0);
+      const net = totalIn - totalOut;
+
+      document.getElementById('kCount').textContent = transactions.length;
+      document.getElementById('kIn').textContent = fmtBRL(totalIn);
+      document.getElementById('kOut').textContent = fmtBRL(totalOut);
+      document.getElementById('kFees').textContent = fmtBRL(totalFees);
+      document.getElementById('kNet').textContent = fmtBRL(net);
+      document.getElementById('kNet').style.color = net >= 0 ? '#34d399' : '#f87171';
+
+      const box = document.getElementById('txTable');
+      if (!transactions.length) {
+        box.innerHTML = '<p style="color:var(--muted);font-size:13px;">Nenhum lançamento carregado.</p>';
+        return;
+      }
+      box.innerHTML = `<table><thead><tr>
+        <th>Data</th><th>Banco / Conta</th><th>Categoria Automática</th><th>Descrição / Histórico</th><th>Valor (R$)</th><th>ID Transação (FITID)</th>
+      </tr></thead><tbody>` + transactions.map(t => `<tr>
+        <td>${t.data}</td><td>${t.banco} / ${t.conta}</td><td><span class="cat-pill">${t.categoria}</span></td><td>${t.descricao}</td>
+        <td class="${t.valor >= 0 ? 'pos' : 'neg'}">${fmtBRL(t.valor)}</td><td style="font-family:monospace;font-size:11px;color:#94a3b8;">${t.fitid}</td>
+      </tr>`).join('') + '</tbody></table>';
+    }
+
+    function exportOfxCsv() {
+      if (!transactions.length) { alert('Carregue um extrato OFX primeiro.'); return; }
+      const esc = v => '"' + String(v ?? '').replace(/"/g, '""') + '"';
+      const headers = ['Data','Banco','Conta','Tipo','Categoria','Descricao','Valor_BRL','FITID','Arquivo'];
+      const rows = transactions.map(t => [t.data, t.banco, t.conta, t.tipo, t.categoria, t.descricao, t.valor.toFixed(2).replace('.', ','), t.fitid, t.arquivo]);
+      const csv = '\uFEFF' + [headers.map(esc).join(';'), ...rows.map(r => r.map(esc).join(';'))].join('\r\n');
+      const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+      const a = document.createElement('a');
       a.href = URL.createObjectURL(blob);
-      a.download = "conversor-extrato-ofx-pdf-csv-relatorio.csv";
+      a.download = 'extrato-ofx-conciliacao-excel.csv';
       a.click();
     }
-    function unlockPixPro() {
-      document.getElementById('resultBox').textContent = "🔐 CHAVE PIX COPIA-E-COLA (BRCode Oficial BCB - Licença Pro):\n00020126580014br.gov.bcb.pix0136ec3fec13-32ad-409a-9625-0ced9c347bda520400005303986540529.905802BR5920RICARDO VIEIRA FORGE6009SAQUAREMA62120508LOCALPRO63045DE9";
+
+    function loadSampleOfx() {
+      clearTx();
+      const sample = `OFXHEADER:100
+DATA:OFXSGML
+<OFX><BANKMSGSRSV1><STMTTRNRS><STMTRS>
+<BANKACCTFROM><BANKID>0341</BANKID><ACCTID>12345-6</ACCTID></BANKACCTFROM>
+<BANKTRANLIST>
+<STMTTRN><TRNTYPE>CREDIT</TRNTYPE><DTPOSTED>20261226100000</DTPOSTED><TRNAMT>4850.00</TRNAMT><FITID>20261226001</FITID><MEMO>PIX RECEBIDO CLINICA SORRISO LTDA</MEMO></STMTTRN>
+<STMTTRN><TRNTYPE>CREDIT</TRNTYPE><DTPOSTED>20261227112000</DTPOSTED><TRNAMT>3210.50</TRNAMT><FITID>20261227002</FITID><MEMO>REPASSE ASAAS LIQUIDACAO BOLETOS</MEMO></STMTTRN>
+<STMTTRN><TRNTYPE>DEBIT</TRNTYPE><DTPOSTED>20261227180000</DTPOSTED><TRNAMT>-89.90</TRNAMT><FITID>20261227003</FITID><MEMO>TARIFA PACOTE CONTA EMPRESARIAL</MEMO></STMTTRN>
+<STMTTRN><TRNTYPE>DEBIT</TRNTYPE><DTPOSTED>20261228091500</DTPOSTED><TRNAMT>-1420.00</TRNAMT><FITID>20261228004</FITID><MEMO>PAGAMENTO GUIA DAS SIMPLES NACIONAL</MEMO></STMTTRN>
+<STMTTRN><TRNTYPE>DEBIT</TRNTYPE><DTPOSTED>20261229143000</DTPOSTED><TRNAMT>-42.50</TRNAMT><FITID>20261229005</FITID><MEMO>TAXA ANTECIPACAO CARTAO MDR</MEMO></STMTTRN>
+<STMTTRN><TRNTYPE>CREDIT</TRNTYPE><DTPOSTED>20261230084500</DTPOSTED><TRNAMT>1890.00</TRNAMT><FITID>20261230006</FITID><MEMO>PIX RECEBIDO MENSALIDADE PLANO PRO</MEMO></STMTTRN>
+</BANKTRANLIST></STMTRS></STMTTRNRS></BANKMSGSRSV1></OFX>`;
+      parseOfxContent(sample, 'extrato_itau_dezembro_2026.ofx');
+      render();
     }
-    runLocalEngine();
+
+    const dz = document.getElementById('dz');
+    dz.addEventListener('dragover', e => { e.preventDefault(); dz.classList.add('drag'); });
+    dz.addEventListener('dragleave', () => dz.classList.remove('drag'));
+    dz.addEventListener('drop', e => { e.preventDefault(); dz.classList.remove('drag'); handleOfxFiles(e.dataTransfer.files); });
   </script>
 </body>
 </html>
