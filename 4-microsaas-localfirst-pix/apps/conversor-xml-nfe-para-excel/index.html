@@ -116,9 +116,9 @@
     <div class="pro-banner">
       <div>
         <strong style="color:#a5b4fc;font-size:16px;">🚀 Escritório Contábil ou E-commerce com 50 a 2.000 XMLs por mês?</strong>
-        <div style="color:#cbd5e1;font-size:13px;margin-top:4px;">Desbloqueie o <strong>Lote Ilimitado</strong> (processe centenas de XMLs em 1 segundo no Excel pronto para Domínio, Omie, Bling e Alterdata) por apenas <strong>R$ 97,00 pagamento único vitalício</strong> no PIX.</div>
+        <div style="color:#cbd5e1;font-size:13px;margin-top:4px;">Desbloqueie o <strong>Lote Ilimitado</strong> (processe centenas de XMLs em 1 segundo no Excel pronto para Domínio, Omie, Bling e Alterdata) por apenas <strong>R$ 29,90/mês</strong> ou <strong>R$ 299,00/ano</strong> no PIX.</div>
       </div>
-      <button class="b-amber" onclick="openProModal()">🔓 Desbloquear Vitalício (R$ 97 PIX)</button>
+      <button class="b-amber" onclick="openProModal()">🔓 Assinar Pro (R$ 29,90/mês ou R$ 299/ano)</button>
     </div>
   </main>
 
@@ -128,11 +128,11 @@
         <strong style="font-size:17px;color:var(--blue);">🔓 Licença Pro — Lote Ilimitado XML NF-e</strong>
         <button class="b-dark" style="padding:4px 10px;" onclick="closeProModal()">✕</button>
       </div>
-      <p style="font-size:13px;color:var(--muted);margin:0 0 10px;">Pagamento único de <strong>R$ 97,00 (Vitalício)</strong> via PIX oficial Banco Central (Beneficiário: <strong>RICARDO SOUZA • Wise Brasil</strong>). Sem mensalidade.</p>
-      <label style="font-size:11px;color:var(--blue);font-weight:700;">PIX Copia-e-Cola (R$ 97,00):</label>
+      <p style="font-size:13px;color:var(--muted);margin:0 0 10px;">Assinatura <strong>Mensal (R$ 29,90/mês)</strong> ou <strong>Anual (R$ 299,00/ano)</strong> via PIX oficial Banco Central (Beneficiário: <strong>RICARDO SOUZA • Wise Brasil</strong>).</p>
+      <label style="font-size:11px;color:var(--blue);font-weight:700;">PIX Copia-e-Cola (Mensal R$ 29,90):</label>
       <textarea class="code" id="pixProCode" readonly></textarea>
       <div class="btns" style="justify-content:flex-start;margin-top:10px;">
-        <button class="b-primary" onclick="copyProPix()">📋 Copiar PIX R$ 97,00</button>
+        <button class="b-primary" onclick="copyProPix()">📋 Copiar PIX Mensal R$ 29,90</button>
         <a class="btn-link b-blue" href="mailto:souza@usa.com?subject=Comprovante%20PIX%20Licenca%20Pro%20XML%20NFe&body=Ola%20Ricardo%2C%20efetuei%20o%20PIX%20de%20R%24%2097%2C00%20para%20liberar%20a%20chave%20Pro%20do%20Conversor%20XML%20NF-e.">✉️ Enviar Comprovante e Receber Chave</a>
       </div>
       <hr style="border-color:#1e293b;margin:16px 0;">
@@ -183,13 +183,13 @@
     }
 
     function openProModal() {
-      document.getElementById('pixProCode').value = makePix(97.00, 'XMLNFEPRO97');
+      document.getElementById('pixProCode').value = makePix(29.90, 'XMLNFEPRO29');
       document.getElementById('proModal').style.display = 'flex';
     }
     function closeProModal() { document.getElementById('proModal').style.display = 'none'; }
     function copyProPix() {
       navigator.clipboard.writeText(document.getElementById('pixProCode').value);
-      alert('Código PIX de R$ 97,00 copiado! Cole no aplicativo do seu banco.');
+      alert('Código PIX Mensal de R$ 29,90 copiado! Cole no aplicativo do seu banco.');
     }
     function activateLicense() {
       const code = (document.getElementById('licenseInput').value || '').trim().toUpperCase();
@@ -313,7 +313,7 @@
       let warn = '';
       if (!isPro() && files.length > FREE_LIMIT) {
         toProcess = files.slice(0, FREE_LIMIT);
-        warn = `<div class="alert-warn">⚠️ Plano Gratuito processou os primeiros <strong>${FREE_LIMIT} XMLs</strong> de ${files.length} enviados. <a href="javascript:openProModal()" style="color:#fff;font-weight:800;">Desbloqueie o Lote Ilimitado (R$ 97 vitalício)</a> para converter todos de uma vez.</div>`;
+        warn = `<div class="alert-warn">⚠️ Plano Gratuito processou os primeiros <strong>${FREE_LIMIT} XMLs</strong> de ${files.length} enviados. <a href="javascript:openProModal()" style="color:#fff;font-weight:800;">Assine o Lote Ilimitado (R$ 29,90/mês)</a> para converter todos de uma vez.</div>`;
       }
       for (const f of toProcess) {
         const txt = await f.text();
